@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red Carpet — Game &amp; Watch</title>
+<style>
+  :root {
+    /* Brushed silver cabinet */
+    --case-gold:        #c2c4c6;
+    --case-gold-light:  #ecedee;
+    --case-gold-dark:   #7d8084;
+    /* Red carpet frame */
+    --case-red:         #9b1620;
+    --case-red-dark:    #5a0a10;
+    --case-red-light:   #c92a36;
+    /* Big buttons */
+    --btn-red:          #d62c34;
+    --btn-red-light:    #ee5a60;
+    --btn-red-dark:     #8a1820;
+    /* LCD */
+    --lcd-bg:           #c8c0a4;
+    --lcd-bg-dark:      #aaa080;
+    --lcd-on:           #1a1a1a;
+    --lcd-off:          rgba(26,26,26,0.06);
+    --lcd-carpet:       #a0202a;
+    /* Print */
+    --print:            #141414;
+    /* Silver plate */
+    --silver:           #efefef;
+    --silver-dark:      #b4b4b4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    background: radial-gradient(circle at center, #2a1a1a 0%, #0a0606 100%);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #fff;
+    user-select: none;
+  }
+
+  /* ========================================================== */
+  /* CABINET                                                    */
+  /* ========================================================== */
+  .cabinet {
+    width: 980px;
+    max-width: 96vw;
+    position: relative;
+    background:
+      /* User-supplied silk-screen motif (cream + gold palm leaves),
+         softened by blending into the underlying gradient so the
+         pattern reads as a subtle watermark. */
+      url('motif.png') center center / auto repeat,
+      linear-gradient(180deg, var(--case-gold-light) 0%, var(--case-gold) 55%, var(--case-gold-dark) 100%);
+    background-blend-mode: soft-light;
+    border-radius: 14px;
+    padding: 22px 16px 22px;
+    box-shadow:
+      inset 0 0 0 6px var(--case-red),
+      inset 0 0 0 8px var(--case-red-dark),
+      inset 0 2px 0 rgba(255,255,255,0.35),
+      0 30px 60px rgba(0,0,0,0.6),
+      0 12px 24px rgba(0,0,0,0.4);
+    display: grid;
+    grid-template-columns: 150px 1fr 160px;
+    grid-template-rows: auto auto;
+    column-gap: 14px;
+    row-gap: 8px;
+  }
+
+  /* ====================== LEFT BRAND ZONE ====================== */
+  .brand-zone {
+    grid-column: 1; grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    padding: 14px 4px 0;
+    position: relative;
+  }
+  .brand-zone .top-block,
+  .right-zone .top-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .brand-plate {
+    background:
+      linear-gradient(180deg,
+        #fbfbfb 0%,
+        #e2e2e2 35%,
+        #b8b8b8 55%,
+        #dcdcdc 80%,
+        #f3f3f3 100%);
+    border: 1px solid #8a8a8a;
+    border-radius: 9px;
+    padding: 8px 12px;
+    color: var(--print);
+    font-family: 'Arial Black', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 900;
+    font-size: 14px;
+    line-height: 1;
+    letter-spacing: 0.5px;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.95),
+      inset 0 -1px 0 rgba(0,0,0,0.18),
+      0 1px 2px rgba(0,0,0,0.25);
+    text-align: center;
+    min-width: 78px;
+  }
+  .brand-plate .row1 { display: block; }
+  .brand-plate .row2 { display: block; margin: 2px 0; font-size: 11px; font-weight: 900; }
+  .brand-plate .row3 { display: block; }
+
+  .nintendo-text {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--print);
+    letter-spacing: -0.3px;
+  }
+
+  /* ====================== SCREEN ZONE ====================== */
+  .screen-zone {
+    grid-column: 2; grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+
+  .frame-bar {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    height: 12px;
+    color: var(--print);
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 3px;
+    padding: 0 4px;
+  }
+  .frame-bar .line {
+    flex: 1;
+    height: 7px;
+    position: relative;
+  }
+  .frame-bar .line::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1.5px;
+    background: var(--print);
+  }
+  .frame-bar .line.left::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 1.5px; height: 7px;
+    background: var(--print);
+  }
+  .frame-bar .line.right::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 1.5px; height: 7px;
+    background: var(--print);
+  }
+
+  .screen-bezel {
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,0.10) 0,
+        rgba(255,255,255,0.10) 1px,
+        rgba(0,0,0,0.04) 1px,
+        rgba(0,0,0,0.04) 2px
+      ),
+      linear-gradient(180deg,
+        #f2f3f4 0%,
+        #c8cbce 38%,
+        #9ea2a6 60%,
+        #dfe1e3 100%);
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.5),
+      0 -1px 0 rgba(0,0,0,0.25),
+      0 0 0 1px rgba(0,0,0,0.18),
+      inset 0 2px 0 rgba(255,255,255,0.7),
+      inset 0 -2px 0 rgba(0,0,0,0.28),
+      inset 1px 0 0 rgba(255,255,255,0.4),
+      inset -1px 0 0 rgba(0,0,0,0.18),
+      inset 0 0 0 0.5px rgba(255,255,255,0.5);
+  }
+
+  /* The decor IS the frame. We load it as a real <img> so the
+     screen-frame inherits the image's native aspect ratio (no white
+     gap below). The gameplay overlay sits absolutely on top. */
+  .screen-frame {
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    position: relative;
+    font-size: 0;          /* kills baseline gap under the <img> */
+    line-height: 0;
+  }
+  .decor-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    /* "Aged silk-screen on LCD glass" tone: a touch of fade and
+       desaturation so the black starlette silhouette has more
+       contrast against the print. */
+    filter: contrast(0.92) saturate(0.70) brightness(1.06);
+    opacity: 0.88;
+  }
+
+  .screen-inner {
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    position: absolute;
+    inset: 0;
+  }
+
+  .screen {
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    box-shadow: none;
+  }
+
+  /* ====================== RIGHT CONTROL ZONE ====================== */
+  .right-zone {
+    grid-column: 3; grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+    padding: 14px 4px 0;
+    position: relative;
+  }
+  .right-zone .top-block { gap: 12px; }
+
+  .ctrl-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+  }
+  .ctrl-label {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--print);
+    letter-spacing: 1px;
+    white-space: nowrap;
+    text-align: right;
+    min-width: 50px;
+  }
+  .sbtn {
+    width: 38px;
+    height: 16px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, var(--btn-red-light) 0%, var(--btn-red) 50%, var(--btn-red-dark) 100%);
+    border: 1px solid var(--case-red-dark);
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.4),
+      inset 0 -1px 1px rgba(0,0,0,0.4),
+      0 1px 2px rgba(0,0,0,0.3);
+    padding: 0;
+    font-size: 0;
+  }
+  .sbtn:active { transform: translateY(1px); }
+  .led {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #aaa 0%, #555 50%, #222 100%);
+    box-shadow: inset 0 1px 1px rgba(0,0,0,0.6);
+    flex-shrink: 0;
+  }
+  .led-label {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--print);
+    letter-spacing: 0.5px;
+  }
+
+  /* 4 directional buttons (Mickey-style): two stacked on each side
+     of the cabinet, each with a diagonal arrow next to it that
+     indicates the position on the LCD the button teleports the star to. */
+  .pos-btns {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .pos-btn-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  /* For left side, arrow is on the LEFT of the button; for right side,
+     arrow sits to the RIGHT. */
+  .brand-zone .pos-btn-row { flex-direction: row-reverse; }
+
+  .pos-arrow {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--print);
+    line-height: 1;
+    width: 20px;
+    text-align: center;
+  }
+  .bigbtn {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 35% 30%, var(--btn-red-light) 0%, var(--btn-red) 45%, var(--btn-red-dark) 100%);
+    border: 2px solid var(--case-red-dark);
+    cursor: pointer;
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,0.45),
+      inset 0 -4px 6px rgba(0,0,0,0.45),
+      0 5px 8px rgba(0,0,0,0.35),
+      0 0 0 3px rgba(0,0,0,0.05);
+    transition: transform 0.05s, box-shadow 0.05s;
+    padding: 0;
+  }
+  .bigbtn:active, .bigbtn.pressed {
+    transform: translateY(2px);
+    box-shadow:
+      inset 0 2px 4px rgba(0,0,0,0.5),
+      0 1px 2px rgba(0,0,0,0.25);
+  }
+  .pos-btn-label {
+    font-size: 8.5px;
+    font-weight: 800;
+    color: var(--print);
+    letter-spacing: 1.5px;
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  /* ========================================================== */
+  /* LCD SCREEN CONTENT                                          */
+  /* ========================================================== */
+  /* Status strip — overlays the LCD at the very bottom edge so it
+     reads like a permanent reserved zone of the silk-screen print.
+     Left:  MARCHE 00/24
+     Center: thin progress bar
+     Right: FLOP ✕ ✕ ✕ */
+  .status {
+    position: absolute;
+    left: 0; right: 0;
+    bottom: 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 0 3%;
+    color: var(--lcd-on);
+    font-family: 'Courier New', monospace;
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: 1px;
+    z-index: 6;
+    pointer-events: none;
+  }
+  .status .left, .status .right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .status .center {
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .miss-row { display: flex; gap: 3px; margin-top: 2px; }
+  .miss-x {
+    width: 14px; height: 14px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--lcd-off);
+    font-size: 16px; font-weight: 900; line-height: 1;
+  }
+  .miss-x.on { color: var(--lcd-on); }
+
+  /* ========= HEADLINE PROGRESS BAR ========= */
+  .head-bar {
+    flex: 1;
+    height: 5px;
+    background: rgba(26,26,26,0.18);
+    border: 1px solid rgba(26,26,26,0.65);
+    position: relative;
+    box-sizing: border-box;
+  }
+  .head-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--lcd-on);
+    transition: width 0.25s ease-out;
+  }
+  /* "79ème édition" tag, printed on the LCD glass just under the
+     silk-screen "FESTIVAL DE CANNES" sign in the décor. */
+  .edition {
+    position: absolute;
+    top: 19%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--lcd-on);
+    z-index: 5;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .edition sup {
+    font-size: 0.65em;
+    vertical-align: super;
+    margin-left: 1px;
+  }
+  /* Soft blink on the "79" only — keeps the rest of the tag steady. */
+  .edition-num { animation: editionBlink 1.8s ease-in-out infinite; }
+  @keyframes editionBlink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.45; }
+  }
+
+  /* ========= PLAY AREA — overlays the full silk-screen decor ========= */
+  .play-area {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  /* No longer used: the decor moved up to .screen-frame. The element
+     stays in the DOM as a no-op so the HTML structure isn't disturbed. */
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* 4 photographers aligned with the silk-screen accessories:
+       • TL / TR → on the two black stage lamps at the top of the print
+       • BL / BR → on the two palm-tree pots at the bottom of the print
+     The silhouette body is hidden (the printed lamps and pots ARE the
+     visual marker) — only the flash burst pops on top during a shot. */
+  .photog {
+    position: absolute;
+    width: 16%;
+    height: 22%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .photog.p-tl { top: 28%; left: 12%; width: 14%; height: 18%; }
+  .photog.p-tr { top: 28%; right: 12%; width: 14%; height: 18%; }
+  /* Front photogs: smaller and lifted above the printed potted plants.
+     Lowered by one step (~5%) per request. */
+  .photog.p-bl { bottom: 31%; left: 3%; width: 12%; height: 17%; }
+  .photog.p-br { bottom: 31%; right: 3%; width: 12%; height: 17%; }
+
+  .photog-body, .photog-flash {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* The silhouette layer is empty for corners that don't have a sprite
+     (BL/BR remain marked by the printed palm trees). When a sprite IS
+     installed, the wrapper bounces in place during the "signal" phase
+     to telegraph the upcoming flash. */
+  .photog-body { display: block; }
+  .photog-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    display: block;
+    pointer-events: none;
+  }
+
+  /* Waving-hand telegraph. Sits above the photographer's head, hidden
+     by default. When the parent .photog gets the .signaling class, the
+     hand pops in and waves left-right (rotation) — replaces the old
+     bouncing/blinking dot. */
+  .photog-hand {
+    position: absolute;
+    width: 32%;
+    height: 38%;
+    top: -22%;
+    left: 34%;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 4;
+    transform-origin: 50% 100%;
+  }
+  .photog-hand svg { width: 100%; height: 100%; display: block; }
+  .photog.signaling .photog-hand {
+    opacity: 1;
+    animation: handWave 0.42s ease-in-out infinite;
+  }
+  @keyframes handWave {
+    0%, 100% { transform: rotate(-22deg); }
+    50%      { transform: rotate( 22deg); }
+  }
+
+  .photog-flash svg { width: 100%; height: 100%; display: block; }
+
+  .photog-flash { opacity: 0; transition: opacity 0.05s linear; pointer-events: none; }
+  .photog-flash.on { opacity: 1; }
+  .photog-flash.fire svg { animation: flashPulse 0.10s steps(2) infinite; }
+  @keyframes flashPulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.20); }
+  }
+
+  /* Whole-screen white flash overlay on a successful capture */
+  .whiteflash {
+    position: absolute;
+    inset: 0;
+    background: #f3ecd0;
+    opacity: 0;
+    z-index: 9;
+    pointer-events: none;
+  }
+  .whiteflash.fire { animation: whitePop 0.18s linear 1; }
+  @keyframes whitePop {
+    0%   { opacity: 0; }
+    25%  { opacity: 0.85; }
+    100% { opacity: 0; }
+  }
+
+  /* 2x2 stage grid — aligned with the red staircase in the silk-screen
+     backdrop. The carpet starts just below the "FESTIVAL DE CANNES"
+     sign (≈ top 22%) and ends just above the carpet roll at the bottom
+     (≈ bottom 16%). Width is tuned to the wide base of the steps. */
+  .stage {
+    position: absolute;
+    left: 28%;
+    right: 28%;
+    top: 24%;
+    bottom: 18%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    z-index: 1;
+  }
+  .pos {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 2%;
+  }
+
+  /* The star sprite sits on the currently-chosen pos cell */
+  .star {
+    width: 72%;
+    max-width: 78px;
+    aspect-ratio: 1 / 1.4;
+    position: relative;
+    transition: transform 0.08s ease-out;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 3;
+  }
+  .star img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    object-position: center bottom;
+    pointer-events: none;
+  }
+  .star.moved { animation: starHop 0.16s ease-out 1; }
+  @keyframes starHop {
+    0%   { transform: translateY(0) scale(0.96); }
+    50%  { transform: translateY(-4px) scale(1.03); }
+    100% { transform: translateY(0) scale(1); }
+  }
+  /* When the flash catches the star at the right spot, she pops briefly */
+  .star.captured { animation: starPose 0.22s ease-out 1; }
+  @keyframes starPose {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.10); }
+  }
+
+  /* "MARCHES" counter print on the bottom carpet */
+  .marches-bg {
+    position: absolute;
+    left: 50%;
+    bottom: 1%;
+    transform: translateX(-50%);
+    font-family: 'Courier New', monospace;
+    font-weight: 900;
+    font-size: 9px;
+    color: var(--lcd-on);
+    letter-spacing: 2px;
+    z-index: 4;
+    opacity: 0.65;
+  }
+
+  /* ========= BANNER (end screens) ========= */
+  .banner {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    /* Two children: the press sprite at the top, and the text block.
+       space-around pins the sprite near the top edge and centres the
+       text block in the remaining space. */
+    justify-content: space-around;
+    flex-direction: column;
+    background: rgba(200,192,164,0.96);
+    color: var(--lcd-on);
+    font-family: 'Courier New', monospace;
+    font-weight: 900;
+    text-align: center;
+    z-index: 10;
+    padding: 12px 10px;
+  }
+  .banner-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    max-width: 92%;
+  }
+  .banner.show { display: flex; }
+  .banner-press {
+    width: 42%;
+    max-width: 180px;
+    height: auto;
+    display: block;
+    margin-bottom: -6px;
+    /* Slight wobble so the fanned magazines feel newsstand-thrown */
+    transform: rotate(-1.5deg);
+  }
+  .banner h2 { font-size: 20px; letter-spacing: 3px; }
+  .banner .news {
+    border-top: 2px solid var(--lcd-on);
+    border-bottom: 2px solid var(--lcd-on);
+    padding: 6px 10px;
+    margin: 4px 0;
+    max-width: 90%;
+    font-size: 13px;
+    letter-spacing: 1px;
+    line-height: 1.25;
+  }
+  .banner p  { font-size: 11px; letter-spacing: 2px; }
+  .banner small { font-size: 9px; letter-spacing: 1.5px; opacity: 0.75; }
+
+  /* Start prompt overlay */
+  .start-prompt {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--lcd-on);
+    font-family: 'Courier New', monospace;
+    font-weight: 900;
+    font-size: 10px;
+    letter-spacing: 2px;
+    animation: blink 1s steps(2) infinite;
+    text-align: center;
+    z-index: 6;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Footer print */
+  .footer-print {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8px;
+    color: rgba(20,20,20,0.55);
+    letter-spacing: 1px;
+    padding: 0 4px;
+    margin-top: 2px;
+  }
+
+  /* Stickers (Palme + Caméra) */
+  .sticker-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4px 2px;
+  }
+  .sticker {
+    width: 100%;
+    max-width: 95px;
+    height: auto;
+    display: block;
+    opacity: 1;
+    filter: contrast(1.05) saturate(0.92);
+    transform: rotate(-4deg);
+    transition: transform 0.3s ease;
+    position: relative;
+    z-index: 2;
+  }
+  .right-zone .sticker { transform: rotate(4deg); }
+  .sticker:hover { transform: rotate(0deg) scale(1.05); }
+
+  @media (max-width: 720px) {
+    .cabinet {
+      grid-template-columns: 96px 1fr 116px;
+      padding: 16px 12px 20px;
+    }
+    .bigbtn  { width: 48px; height: 48px; }
+    .pos-btns { gap: 12px; margin-bottom: 8px; }
+    .pos-arrow { font-size: 14px; width: 14px; }
+    .nintendo-text { font-size: 12px; }
+    .brand-plate { font-size: 11px; padding: 5px 7px; min-width: 64px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cabinet">
+
+  <!-- LEFT side: brand plate + Palme sticker + 2 left-side position buttons -->
+  <div class="brand-zone">
+    <div class="top-block">
+      <div class="brand-plate">
+        <span class="row1">GAME</span>
+        <span class="row2">&amp;</span>
+        <span class="row3">WATCH</span>
+      </div>
+      <div class="nintendo-text">Nintendo</div>
+    </div>
+    <div class="sticker-wrap">
+      <img class="sticker" src="Malou.png" alt="Malou">
+    </div>
+
+    <!-- 2 left-side buttons: top → HAUT-G (TL), bottom → BAS-G (BL).
+         Arrow printed on the cabinet to the LEFT of each button. -->
+    <div class="pos-btns">
+      <div>
+        <div class="pos-btn-row">
+          <button class="bigbtn" id="btnTL" aria-label="Haut gauche"></button>
+          <span class="pos-arrow">◤</span>
+        </div>
+        <div class="pos-btn-label">HAUT-G</div>
+      </div>
+      <div>
+        <div class="pos-btn-row">
+          <button class="bigbtn" id="btnBL" aria-label="Bas gauche"></button>
+          <span class="pos-arrow">◣</span>
+        </div>
+        <div class="pos-btn-label">BAS-G</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CENTER screen -->
+  <div class="screen-zone">
+    <div class="frame-bar">
+      <div class="line left"></div>
+      <span>RED CARPET</span>
+      <div class="line right"></div>
+    </div>
+
+    <div class="screen-bezel">
+      <div class="screen-frame">
+        <!-- The decor is loaded as a real image so the frame inherits
+             its native aspect ratio. Everything below overlays it. -->
+        <img class="decor-img" src="décor.png" alt="Festival de Cannes — escalier">
+        <div class="screen-inner">
+          <div class="screen" id="screen">
+
+          <!-- In-LCD status strip, overlaid on the silk-screen at the
+               very bottom of the frame: MARCHE | progress bar | FLOP. -->
+          <div class="status">
+            <div class="left">MARCHE <span id="step">00/24</span></div>
+            <div class="center">
+              <div class="head-bar"><div class="head-bar-fill" id="headBarFill"></div></div>
+            </div>
+            <div class="right">FLOP
+              <span class="miss-x" id="miss1">✕</span><span class="miss-x" id="miss2">✕</span><span class="miss-x" id="miss3">✕</span>
+            </div>
+          </div>
+
+          <!-- Edition tag, printed on the LCD just below the silk-screen
+               "FESTIVAL DE CANNES" sign. Sits ABOVE the play-area so it
+               isn't covered by photographers or flashes. -->
+          <div class="edition"><span class="edition-num">79</span><sup>ème</sup> édition</div>
+
+          <div class="play-area" id="playArea">
+            <!-- Silk-screen backdrop placeholder.
+                 Drop a PNG named e.g. backdrop.png in this folder and the
+                 .backdrop layer will silk-screen it onto the LCD glass. -->
+            <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+            <!-- 4 corner photographers (each has a body + flash overlay) -->
+            <div class="photog p-tl" id="photogTL">
+              <div class="photog-body"></div>
+              <div class="photog-hand"></div>
+              <div class="photog-flash"></div>
+            </div>
+            <div class="photog p-tr" id="photogTR">
+              <div class="photog-body"></div>
+              <div class="photog-hand"></div>
+              <div class="photog-flash"></div>
+            </div>
+            <div class="photog p-bl" id="photogBL">
+              <div class="photog-body"></div>
+              <div class="photog-hand"></div>
+              <div class="photog-flash"></div>
+            </div>
+            <div class="photog p-br" id="photogBR">
+              <div class="photog-body"></div>
+              <div class="photog-hand"></div>
+              <div class="photog-flash"></div>
+            </div>
+
+            <!-- 2x2 staircase positions -->
+            <div class="stage" id="stage">
+              <div class="pos" data-pos="TL"></div>
+              <div class="pos" data-pos="TR"></div>
+              <div class="pos" data-pos="BL"></div>
+              <div class="pos" data-pos="BR"></div>
+            </div>
+
+            <!-- The star is moved into the active .pos cell by JS.
+                 Sprite swaps to the matching pose (BG / BD / HB / HD)
+                 whenever the player teleports to a new corner. -->
+            <div class="star" id="star">
+              <img id="starImg" alt="starlette" src="BG.svg">
+            </div>
+
+            <!-- Whole-screen pop of light on a captured photo -->
+            <div class="whiteflash" id="whiteflash"></div>
+
+            <div class="marches-bg" id="marchesBg">★ 24 MARCHES ★</div>
+          </div>
+
+          <div class="banner" id="banner">
+            <!-- 3 magazines fanned out — Paris Match / Gala / Closer.
+                 Black LCD-silhouette style, with cream cut-outs that
+                 show the masthead, a photo block and a couple of text
+                 lines. Same monochrome aesthetic as the in-game sprites. -->
+            <svg class="banner-press" viewBox="0 0 220 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <!-- back-left: GALA, tilted left -->
+              <g transform="translate(8 24) rotate(-12 35 50)">
+                <rect width="70" height="100" fill="#1a1a1a"/>
+                <rect x="5" y="7" width="60" height="3" fill="#f5e8c0"/>
+                <text x="35" y="22" font-family="'Courier New', monospace" font-size="9" font-weight="900"
+                      text-anchor="middle" fill="#f5e8c0" letter-spacing="1">GALA</text>
+                <rect x="5" y="28" width="60" height="38" fill="#f5e8c0"/>
+                <rect x="5" y="70" width="60" height="2" fill="#f5e8c0"/>
+                <rect x="5" y="76" width="60" height="2" fill="#f5e8c0"/>
+                <rect x="5" y="82" width="48" height="2" fill="#f5e8c0"/>
+                <rect x="5" y="88" width="54" height="2" fill="#f5e8c0"/>
+              </g>
+              <!-- middle: PARIS MATCH, upright (the lead) -->
+              <g transform="translate(72 12)">
+                <rect width="76" height="108" fill="#1a1a1a"/>
+                <rect x="5" y="7" width="66" height="3" fill="#f5e8c0"/>
+                <text x="38" y="22" font-family="'Courier New', monospace" font-size="9" font-weight="900"
+                      text-anchor="middle" fill="#f5e8c0" letter-spacing="1">PARIS MATCH</text>
+                <rect x="5" y="28" width="66" height="44" fill="#f5e8c0"/>
+                <rect x="5" y="76" width="66" height="2" fill="#f5e8c0"/>
+                <rect x="5" y="82" width="66" height="2" fill="#f5e8c0"/>
+                <rect x="5" y="88" width="52" height="2" fill="#f5e8c0"/>
+                <rect x="5" y="94" width="58" height="2" fill="#f5e8c0"/>
+              </g>
+              <!-- front-right: CLOSER, tilted right -->
+              <g transform="translate(142 24) rotate(12 35 50)">
+                <rect width="70" height="100" fill="#1a1a1a"/>
+                <rect x="5" y="7" width="60" height="3" fill="#f5e8c0"/>
+                <text x="35" y="22" font-family="'Courier New', monospace" font-size="9" font-weight="900"
+                      text-anchor="middle" fill="#f5e8c0" letter-spacing="1">CLOSER</text>
+                <rect x="5" y="28" width="60" height="38" fill="#f5e8c0"/>
+                <rect x="5" y="70" width="60" height="2" fill="#f5e8c0"/>
+                <rect x="5" y="76" width="60" height="2" fill="#f5e8c0"/>
+                <rect x="5" y="82" width="48" height="2" fill="#f5e8c0"/>
+                <rect x="5" y="88" width="54" height="2" fill="#f5e8c0"/>
+              </g>
+            </svg>
+            <!-- Text block wrapped so it can be centred independently of
+                 the press sprite at the top. -->
+            <div class="banner-text">
+              <h2 id="bannerTitle">FIN DE SOIRÉE</h2>
+              <div class="news" id="bannerNews">PRESSE DU LENDEMAIN</div>
+              <p id="bannerSub">PRESS GAME A</p>
+              <small>MONTER LES MARCHES EST UN TRAVAIL</small>
+            </div>
+          </div>
+
+          <div class="start-prompt" id="startPrompt">
+            4 BOUTONS = 4 POSITIONS &nbsp;•&nbsp; PRESS GAME A
+          </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame-bar">
+      <div class="line left"></div>
+      <span>WIDE SCREEN</span>
+      <div class="line right"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT control panel -->
+  <div class="right-zone">
+    <div class="top-block">
+      <div class="ctrl-row">
+        <span class="ctrl-label">GAME A</span>
+        <button class="sbtn" id="btnGameA" aria-label="Game A"></button>
+        <span class="led"></span>
+      </div>
+      <div class="ctrl-row">
+        <span class="ctrl-label">GAME B</span>
+        <button class="sbtn" id="btnGameB" aria-label="Game B"></button>
+        <span class="led"></span>
+      </div>
+      <div class="ctrl-row">
+        <span class="ctrl-label">TIME</span>
+        <button class="sbtn" id="btnTime" aria-label="Time"></button>
+      </div>
+    </div>
+    <div class="sticker-wrap">
+      <img class="sticker" src="Adèle.png" alt="Adèle">
+    </div>
+
+    <!-- 2 right-side buttons: top → HAUT-D (TR), bottom → BAS-D (BR).
+         Arrow printed to the RIGHT of each button. -->
+    <div class="pos-btns">
+      <div>
+        <div class="pos-btn-row">
+          <button class="bigbtn" id="btnTR" aria-label="Haut droite"></button>
+          <span class="pos-arrow">◥</span>
+        </div>
+        <div class="pos-btn-label">HAUT-D</div>
+      </div>
+      <div>
+        <div class="pos-btn-row">
+          <button class="bigbtn" id="btnBR" aria-label="Bas droite"></button>
+          <span class="pos-arrow">◢</span>
+        </div>
+        <div class="pos-btn-label">BAS-D</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-print">
+    <span>RC-02</span>
+    <span>★ FESTIVAL DE CANNES • 24 MARCHES • PALAIS DES FESTIVALS ★</span>
+    <span>© 2026 LM</span>
+  </div>
+</div>
+
+<script>
+(() => {
+  // ============================================================
+  // RED CARPET — Game & Watch homage (v2: 4 positions, 2 levels)
+  //
+  // The star stands on a 2x2 staircase: 4 fixed positions, two
+  // levels (HAUT / BAS), each split in (G)auche / (D)roite.
+  // 4 photographers sit at the 4 outer corners of the LCD. Each
+  // photographer aims at the position closest to themselves:
+  //     • TL photog → catches the star when she's at TL
+  //     • TR photog → catches her at TR
+  //     • BL photog → catches her at BL
+  //     • BR photog → catches her at BR
+  //
+  // Sequence for every shot:
+  //   1. Photographer raises a hand (the SIGNAL — telegraph).
+  //   2. After a short window, the photographer fires the flash.
+  //   3. The star must be at THAT photog's position when the flash
+  //      goes off. There is no "pose" button — being in the right
+  //      place at the right time is the entire skill.
+  //
+  // Right place + right moment → MARCHE +1 (climb the next step).
+  // Wrong place when the flash fires → FLOP (the cliché lands on
+  // an awkward shot of you turned away).
+  //
+  // 24 successful marches → Une du lendemain (victory).
+  // 3 flops               → carrière brisée (game over).
+  //
+  // Pedagogical refrain (printed on every end screen):
+  //   "MONTER LES MARCHES EST UN TRAVAIL"
+  // ============================================================
+
+  const TOTAL_STEPS = 24;
+  const POSITIONS = ['TL','TR','BL','BR'];
+
+  // ---------- DOM lookups ----------
+  const screenEl    = document.getElementById('screen');
+  const playArea    = document.getElementById('playArea');
+  const stepEl      = document.getElementById('step');
+  const headBarEl   = document.getElementById('headBarFill');
+  // Free-text alert line and "À LA UNE %" readout were removed from the
+  // HUD. The game-feedback callsites still call setAlert(...) but the
+  // function is now a no-op (defined further down) so nothing breaks.
+  const banner      = document.getElementById('banner');
+  const bannerTitle = document.getElementById('bannerTitle');
+  const bannerNews  = document.getElementById('bannerNews');
+  const bannerSub   = document.getElementById('bannerSub');
+  const startPrompt = document.getElementById('startPrompt');
+  const starEl      = document.getElementById('star');
+  const starImg     = document.getElementById('starImg');
+
+  // Vector silhouettes traced from the original PNG sprites with potrace.
+  // One pose per corner. The file in the folder is named HB.svg; it is
+  // treated as the haut-gauche pose.
+  const STAR_SRC = {
+    TL: 'HB.svg',   // haut-gauche
+    TR: 'HD.svg',   // haut-droite
+    BL: 'BG.svg',   // bas-gauche
+    BR: 'BD.svg',   // bas-droite
+  };
+  const marchesBg   = document.getElementById('marchesBg');
+  const whiteflash  = document.getElementById('whiteflash');
+  const missEls     = [
+    document.getElementById('miss1'),
+    document.getElementById('miss2'),
+    document.getElementById('miss3'),
+  ];
+  const photogEl = {
+    TL: document.getElementById('photogTL'),
+    TR: document.getElementById('photogTR'),
+    BL: document.getElementById('photogBL'),
+    BR: document.getElementById('photogBR'),
+  };
+  const posCells = {};
+  document.querySelectorAll('.pos').forEach(el => { posCells[el.dataset.pos] = el; });
+
+  // ---------- Sprite painters (inline SVG) ----------
+  // Photographer silhouette. `signaling=true` means the photog has one
+  // arm raised in a wave (the warning sign before the flash). `aimSide`
+  // controls which way the photog faces: corner photographers turn
+  // toward the center of the staircase.
+  //   TL → facing right+down, TR → left+down, BL → right+up, BR → left+up
+  // User-supplied photographer sprites, traced from PNG with potrace.
+  // PHG = Photographe Haut Gauche (faces right, toward the carpet)
+  // PHD = Photographe Haut Droit  (faces left, toward the carpet)
+  // PBG/PBD not provided yet — those corners remain marked by the palm
+  // trees baked into the silk-screen décor.
+  // 4 distinct photographer silhouettes, one per corner.
+  // PHG / PHD = back-row photogs (smaller, by the lamps).
+  // BHG / BHD = front-row photogs (closer to the carpet).
+  const PHOTOG_SRC = {
+    TL: 'PHG.svg',
+    TR: 'PHD.svg',
+    BL: 'BHG.svg',
+    BR: 'BHD.svg',
+  };
+
+  // Flash burst SVG. `peak=true` = full starburst; otherwise small build-up
+  function flashSVG(peak) {
+    if (!peak) {
+      return `
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <circle cx="50" cy="50" r="8" fill="#1a1a1a"/>
+        </svg>`;
+    }
+    return `
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <g fill="#1a1a1a">
+          <polygon points="50,2 56,42 96,50 56,58 50,98 44,58 4,50 44,42"/>
+          <polygon points="20,20 48,46 50,48 46,50 20,80 26,52 24,50 26,48"
+                   transform="rotate(45 50 50)"/>
+          <circle cx="50" cy="50" r="14" fill="#1a1a1a"/>
+          <circle cx="50" cy="50" r="6" fill="#c8c0a4"/>
+        </g>
+      </svg>`;
+  }
+
+  function paintStar(corner) {
+    const src = STAR_SRC[corner];
+    if (src && starImg.getAttribute('src') !== src) starImg.src = src;
+  }
+
+  function paintPhotog(corner, signaling) {
+    // Toggling on the .photog wrapper so the CSS rule
+    // `.photog.signaling .photog-hand` can fire the wave animation.
+    photogEl[corner].classList.toggle('signaling', !!signaling);
+  }
+
+  // Inline silhouette of a raised, waving hand: forearm + palm + 4 fingers.
+  // Drawn in the LCD-on ink colour, same matte black as the photographer.
+  const SIGNAL_HAND_SVG = `
+    <svg viewBox="0 0 50 70" preserveAspectRatio="xMidYMax meet">
+      <g fill="#1a1a1a">
+        <!-- forearm -->
+        <rect x="20" y="30" width="10" height="36"/>
+        <!-- palm -->
+        <ellipse cx="25" cy="22" rx="13" ry="11"/>
+        <!-- fingers, splayed -->
+        <rect x="8"  y="6"  width="5" height="14" rx="2"/>
+        <rect x="15" y="2"  width="5" height="18" rx="2"/>
+        <rect x="22" y="0"  width="5" height="20" rx="2"/>
+        <rect x="29" y="2"  width="5" height="18" rx="2"/>
+        <rect x="36" y="6"  width="5" height="14" rx="2"/>
+      </g>
+    </svg>`;
+
+  // One-time install: photographer silhouette + raised waving hand for
+  // every corner that has a sprite assigned.
+  function installPhotogSprites() {
+    for (const c of POSITIONS) {
+      const src = PHOTOG_SRC[c];
+      const body = photogEl[c].querySelector('.photog-body');
+      const hand = photogEl[c].querySelector('.photog-hand');
+      if (body) body.innerHTML = src ? `<img class="photog-img" src="${src}" alt="">` : '';
+      if (hand) hand.innerHTML = src ? SIGNAL_HAND_SVG : '';
+    }
+  }
+  function paintFlash(corner, stage) {
+    const f = photogEl[corner].querySelector('.photog-flash');
+    f.classList.remove('on','fire');
+    f.innerHTML = '';
+    // The signal phase is handled by the waving hand on .photog.signaling;
+    // .photog-flash now only appears for the actual flash (fire).
+    if (stage === 'fire') {
+      f.innerHTML = flashSVG(true);
+      f.classList.add('on','fire');
+    }
+  }
+
+  // ---------- Audio (square-wave G&W bleeps) ----------
+  let audioCtx = null;
+  function ensureAudio() {
+    if (!audioCtx) {
+      try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+      catch (e) { audioCtx = null; }
+    }
+  }
+  function beep(freq=880, duration=0.06, type='square', vol=0.12) {
+    if (!audioCtx) return;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = type;
+    o.frequency.value = freq;
+    g.gain.value = vol;
+    o.connect(g).connect(audioCtx.destination);
+    o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+    o.stop(audioCtx.currentTime + duration + 0.02);
+  }
+  const sfxMove   = () => beep(540, 0.04, 'square', 0.08);
+  const sfxSignal = () => beep(820, 0.03, 'square', 0.06);
+  const sfxFire   = () => { beep(1300,0.03,'square',0.10); setTimeout(()=>beep(1900,0.04,'square',0.10),30); };
+  const sfxGood   = () => { beep(1500,0.05,'square',0.14); setTimeout(()=>beep(2100,0.06,'square',0.12),50); setTimeout(()=>beep(2500,0.06,'square',0.10),120); };
+  const sfxFlop   = () => beep(160, 0.22, 'sawtooth', 0.18);
+  const sfxStep   = () => beep(900, 0.05, 'square', 0.10);
+  const sfxOver   = () => {
+    beep(440, 0.18, 'square', 0.16);
+    setTimeout(()=>beep(330,0.18,'square',0.16),200);
+    setTimeout(()=>beep(220,0.36,'square',0.16),400);
+  };
+  const sfxWin    = () => {
+    beep(880, 0.10, 'square', 0.14);
+    setTimeout(()=>beep(1175,0.10,'square',0.14),120);
+    setTimeout(()=>beep(1568,0.10,'square',0.14),240);
+    setTimeout(()=>beep(2093,0.24,'square',0.14),360);
+  };
+
+  // ---------- Game state ----------
+  // Each photographer has one in-flight "event" at a time:
+  //   { phase: 'signal' | 'fire', held: <ticks held in this phase> }
+  // During 'signal' the photog has a hand up (telegraph). After
+  // SIGNAL_TICKS, the event flips to 'fire' for FIRE_TICKS — that is
+  // the window during which the star MUST be at this corner. After
+  // FIRE_TICKS, the event resolves (either captured or flop).
+  // Difficulty curve, indexed by the number of marches already climbed.
+  // Each tier sets:
+  //   tickMs        — clock pace (ms between ticks; lower = faster)
+  //   signalTicks   — duration of the "hand-raised" warning before flash
+  //   fireTicks     — duration of the flash itself (1 = single check)
+  //   spawnRate     — probability per tick of starting a new flash event
+  //   maxConcurrent — how many photographers can be active at once
+  //   minSpawnGap   — minimum ticks between two consecutive spawns
+  //
+  // Game A (Première) starts at tier 0; Game B (Clôture) starts at tier 1
+  // and ramps the same way (so it's always slightly ahead of A).
+  const DIFFICULTY = [
+    // tier 0 — onboarding, but no longer dragging: one photog at a time,
+    //         generous warning, decent pace so the player has something
+    //         to do from the first second.
+    { tickMs: 560, signalTicks: 4, fireTicks: 1, spawnRate: 0.30, maxConcurrent: 1, minSpawnGap: 2 },
+    // tier 1 — still one at a time, slightly tighter spawn density
+    { tickMs: 520, signalTicks: 4, fireTicks: 1, spawnRate: 0.36, maxConcurrent: 1, minSpawnGap: 2 },
+    // tier 2 — two photogs can overlap, telegraph shortens by one tick
+    { tickMs: 490, signalTicks: 3, fireTicks: 1, spawnRate: 0.40, maxConcurrent: 2, minSpawnGap: 2 },
+    // tier 3 — denser spawns, two concurrent
+    { tickMs: 460, signalTicks: 3, fireTicks: 1, spawnRate: 0.46, maxConcurrent: 2, minSpawnGap: 1 },
+    // tier 4 — still two concurrent (no jump to three yet), spawns denser
+    { tickMs: 430, signalTicks: 3, fireTicks: 1, spawnRate: 0.52, maxConcurrent: 2, minSpawnGap: 1 },
+    // tier 5 — final stretch: three concurrent allowed, but the
+    //          telegraph stays at 3 ticks and a cooldown is preserved
+    //          so it doesn't turn into impossible chaos.
+    { tickMs: 410, signalTicks: 3, fireTicks: 1, spawnRate: 0.55, maxConcurrent: 3, minSpawnGap: 1 },
+  ];
+  // Steps thresholds per tier (you reach tier i once you've climbed N marches).
+  // Steps:        0   4   8   12  16  20
+  const TIER_AT = [0,  4,  8, 12, 16, 20];
+
+  function tierForSteps(steps, mode) {
+    let t = 0;
+    for (let i = 0; i < TIER_AT.length; i++) if (steps >= TIER_AT[i]) t = i;
+    // Game B starts one tier ahead and caps at the top tier.
+    if (mode === 'B') t = Math.min(DIFFICULTY.length - 1, t + 1);
+    return t;
+  }
+  function applyDifficulty() {
+    const t = tierForSteps(state.steps, state.mode);
+    if (t === state.tier) return;
+    state.tier = t;
+    const d = DIFFICULTY[t];
+    state.tickMs        = d.tickMs;
+    state.signalTicks   = d.signalTicks;
+    state.fireTicks     = d.fireTicks;
+    state.spawnRate     = d.spawnRate;
+    state.maxConcurrent = d.maxConcurrent;
+    state.minSpawnGap   = d.minSpawnGap;
+  }
+
+  let state;
+  function freshState(mode='A') {
+    const tier0 = mode === 'B' ? DIFFICULTY[1] : DIFFICULTY[0];
+    return {
+      running: false,
+      paused: false,
+      mode,
+      position: 'BL',
+      steps: 0,
+      flops: 0,
+      headline: 0,
+      // events[corner] = null OR {phase:'signal'|'fire', held:0}
+      events: { TL:null, TR:null, BL:null, BR:null },
+      tick: 0,
+      tier:          mode === 'B' ? 1 : 0,
+      tickMs:        tier0.tickMs,
+      signalTicks:   tier0.signalTicks,
+      fireTicks:     tier0.fireTicks,
+      spawnRate:     tier0.spawnRate,
+      maxConcurrent: tier0.maxConcurrent,
+      minSpawnGap:   tier0.minSpawnGap,
+      lastSpawnTick: -99,
+      timer: null,
+    };
+  }
+  state = freshState();
+
+  // ---------- Helpers ----------
+  // The free-text alert line was removed from the HUD; setAlert is kept
+  // as a no-op so the existing game-state callsites stay untouched.
+  function setAlert(_msg, _holdMs) {}
+  function formatStep(n) {
+    return String(n).padStart(2,'0') + '/' + TOTAL_STEPS;
+  }
+  function activeEventCount() {
+    let n = 0;
+    for (const c of POSITIONS) if (state.events[c]) n++;
+    return n;
+  }
+  function popWhiteflash() {
+    whiteflash.classList.remove('fire');
+    // force reflow so animation restarts
+    void whiteflash.offsetWidth;
+    whiteflash.classList.add('fire');
+  }
+  function moveStarToCell(corner) {
+    const cell = posCells[corner];
+    if (!cell) return;
+    paintStar(corner);
+    cell.appendChild(starEl);
+    starEl.classList.remove('moved');
+    void starEl.offsetWidth;
+    starEl.classList.add('moved');
+  }
+
+  // ---------- Render ----------
+  function render() {
+    // HUD
+    stepEl.textContent = formatStep(state.steps);
+    missEls.forEach((el, i) => el.classList.toggle('on', i < state.flops));
+    const pct = Math.max(0, Math.min(100, Math.round(state.headline)));
+    headBarEl.style.width = pct + '%';
+
+    // Photographers: signal posture vs idle; flash overlay if firing
+    for (const c of POSITIONS) {
+      const ev = state.events[c];
+      const signaling = !!(ev && ev.phase === 'signal');
+      paintPhotog(c, signaling);
+      if (ev && ev.phase === 'fire') paintFlash(c, 'fire');
+      else if (signaling)            paintFlash(c, 'signal-burst');
+      else                           paintFlash(c, 'off');
+    }
+
+    // Marches background
+    marchesBg.textContent = '★ MARCHE ' + state.steps + '/' + TOTAL_STEPS + ' ★';
+  }
+
+  // ---------- Spawning ----------
+  function spawnEvent() {
+    if (activeEventCount() >= state.maxConcurrent) return;
+    // Cooldown between consecutive spawns — keeps early game from
+    // stacking two telegraphs in rapid succession.
+    if (state.tick - state.lastSpawnTick < state.minSpawnGap) return;
+    // Find available corners (no current event)
+    const free = POSITIONS.filter(c => !state.events[c]);
+    if (free.length === 0) return;
+    // Slight bias: prefer a corner that ISN'T the star's current position,
+    // so the player is always being asked to move.
+    const weighted = free.filter(c => c !== state.position);
+    const pool = weighted.length > 0 && Math.random() < 0.75 ? weighted : free;
+    const corner = pool[Math.floor(Math.random() * pool.length)];
+    state.events[corner] = { phase: 'signal', held: 0 };
+    state.lastSpawnTick = state.tick;
+    sfxSignal();
+  }
+
+  // ---------- Tick ----------
+  function tick() {
+    state.tick++;
+    // Re-check difficulty tier (may have changed since last tick if the
+    // player just climbed past a threshold).
+    applyDifficulty();
+
+    // Resolve / advance each in-flight event
+    for (const c of POSITIONS) {
+      const ev = state.events[c];
+      if (!ev) continue;
+      ev.held++;
+
+      if (ev.phase === 'signal') {
+        if (ev.held >= state.signalTicks) {
+          // Transition to firing
+          ev.phase = 'fire';
+          ev.held = 0;
+          sfxFire();
+        }
+      } else if (ev.phase === 'fire') {
+        // While firing: check whether the star is at this corner exactly.
+        // (The fire phase lasts FIRE_TICKS ticks, but the check resolves
+        // immediately on the first fire tick.)
+        if (ev.held === 1) {
+          if (state.position === c) {
+            // Captured!
+            state.steps++;
+            const gain = 4 + Math.floor(state.tick / 60); // tiny ramp
+            state.headline = Math.min(100, state.headline + gain);
+            sfxGood();
+            sfxStep();
+            popWhiteflash();
+            starEl.classList.remove('captured');
+            void starEl.offsetWidth;
+            starEl.classList.add('captured');
+            setAlert('CLICHÉ PARFAIT — MARCHE ' + state.steps);
+            if (state.steps >= TOTAL_STEPS) {
+              state.events[c] = null;
+              render();
+              gameOver(true);
+              return;
+            }
+          } else {
+            // Wrong place at the wrong time
+            state.flops++;
+            state.headline = Math.max(0, state.headline - 5);
+            sfxFlop();
+            setAlert('FLASH RATÉ — ' + cornerLabel(c) + ' !');
+            if (state.flops >= 3) {
+              state.events[c] = null;
+              render();
+              gameOver(false);
+              return;
+            }
+          }
+        }
+        if (ev.held >= state.fireTicks) {
+          state.events[c] = null;
+        }
+      }
+    }
+
+    // Maybe spawn a new event (gated by spawnRate + minSpawnGap)
+    if (Math.random() < state.spawnRate) spawnEvent();
+
+    render();
+  }
+
+  function cornerLabel(c) {
+    return { TL:'HAUT-G', TR:'HAUT-D', BL:'BAS-G', BR:'BAS-D' }[c] || c;
+  }
+
+  function loop() {
+    if (!state.running || state.paused) return;
+    tick();
+    state.timer = setTimeout(loop, state.tickMs);
+  }
+
+  // ---------- Movement ----------
+  function moveTo(corner) {
+    if (!state.running) return;
+    if (!POSITIONS.includes(corner)) return;
+    if (state.position === corner) return;
+    state.position = corner;
+    moveStarToCell(corner);
+    sfxMove();
+    render();
+  }
+
+  // ---------- Lifecycle ----------
+  function startGame(mode='A') {
+    ensureAudio();
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    if (state.timer) clearTimeout(state.timer);
+    state = freshState(mode);
+    state.running = true;
+    banner.classList.remove('show');
+    startPrompt.style.display = 'none';
+    // Reset photographer artwork to idle
+    installPhotogSprites();
+    for (const c of POSITIONS) {
+      paintPhotog(c, false);
+      paintFlash(c, 'off');
+    }
+    // Put the star at the starting position
+    moveStarToCell(state.position);
+    setAlert(mode === 'B' ? 'SOIRÉE DE CLÔTURE' : 'TAPIS ROUGE — PREMIÈRE');
+    beep(880,0.07,'square',0.14);
+    setTimeout(()=>beep(1200,0.07,'square',0.14),90);
+    render();
+    state.timer = setTimeout(loop, 600);
+  }
+
+  // Both the screen title AND the press headline come from the same
+  // function so they always tell the same story (no more "Carrière
+  // brisée" sitting on top of "Révélation Cannes" type contradictions).
+  // The result depends on the number of marches climbed, regardless of
+  // whether the run ended by reaching the top or by accumulating flops.
+  function endSummary() {
+    const victory = state.steps >= TOTAL_STEPS;
+    const s = state.steps;
+    if (victory) return {
+      title:    '🏆 PALME DE LA POSE',
+      headline: '« MONTÉE TRIOMPHALE »',
+      news:     'Standing ovation de 12 minutes. Paris Match, Gala et Closer vous offrent leur une. La Croisette ne parle plus que de vous.'
+    };
+    if (s >= 18) return {
+      title:    'ASCENSION REMARQUÉE',
+      headline: '« RÉVÉLATION CANNES »',
+      news:     'Photo en double page dans Gala. Les agents s\'arrachent votre book ; Paris Match parle d\'une révélation 2026.'
+    };
+    if (s >= 12) return {
+      title:    'PRÉSENCE NOTÉE',
+      headline: '« SILHOUETTE APERÇUE »',
+      news:     'Quelques clichés en page culture, sans légende. Le bureau de presse promet de mieux briefer la prochaine montée.'
+    };
+    if (s >= 6) return {
+      title:    'PASSAGE DISCRET',
+      headline: '« BRÈVE MONDAINE »',
+      news:     'Citation en bas de page, photo floue. Closer s\'est trompé de prénom dans la légende.'
+    };
+    return {
+      title:    'MONTÉE OUBLIÉE',
+      headline: '« STARLETTE INVISIBLE »',
+      news:     'Aucun cliché exploitable. Les rédactions ont préféré l\'invité qui montait derrière. Le film ne fera pas la une.'
+    };
+  }
+
+  function gameOver(victory) {
+    state.running = false;
+    if (state.timer) clearTimeout(state.timer);
+    for (const c of POSITIONS) state.events[c] = null;
+    if (victory) sfxWin(); else sfxOver();
+
+    const summary = endSummary();
+    bannerTitle.textContent = summary.title;
+    bannerNews.innerHTML = '<strong>' + summary.headline + '</strong><br>' + summary.news;
+    bannerSub.textContent = state.steps + ' MARCHES SUR ' + TOTAL_STEPS + ' • PRESS GAME A';
+    banner.classList.add('show');
+    render();
+  }
+
+  // ---------- Input wiring ----------
+  // Keyboard: arrow keys treat the 2x2 as a navigation grid.
+  // Q/E/Z/C also map directly to the four corners.
+  function navigate(dir) {
+    if (!state.running) return;
+    const p = state.position;
+    let next = p;
+    if (dir === 'up')    next = (p === 'BL') ? 'TL' : (p === 'BR') ? 'TR' : p;
+    if (dir === 'down')  next = (p === 'TL') ? 'BL' : (p === 'TR') ? 'BR' : p;
+    if (dir === 'left')  next = (p === 'TR') ? 'TL' : (p === 'BR') ? 'BL' : p;
+    if (dir === 'right') next = (p === 'TL') ? 'TR' : (p === 'BL') ? 'BR' : p;
+    moveTo(next);
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft')      { e.preventDefault(); navigate('left');  }
+    else if (e.key === 'ArrowRight'){ e.preventDefault(); navigate('right'); }
+    else if (e.key === 'ArrowUp')   { e.preventDefault(); navigate('up');    }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); navigate('down');  }
+    else if (e.key === 'q' || e.key === 'Q') { moveTo('TL'); pressVisual('btnTL'); }
+    else if (e.key === 'e' || e.key === 'E') { moveTo('TR'); pressVisual('btnTR'); }
+    else if (e.key === 'z' || e.key === 'Z' || e.key === 'a' || e.key === 'A') { moveTo('BL'); pressVisual('btnBL'); }
+    else if (e.key === 'c' || e.key === 'C') { moveTo('BR'); pressVisual('btnBR'); }
+    else if (e.key === 'Enter')              { if (!state.running) startGame('A'); }
+  });
+
+  function pressVisual(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add('pressed');
+    setTimeout(()=>el.classList.remove('pressed'), 100);
+  }
+
+  document.getElementById('btnTL').addEventListener('click', () => { moveTo('TL'); });
+  document.getElementById('btnTR').addEventListener('click', () => { moveTo('TR'); });
+  document.getElementById('btnBL').addEventListener('click', () => { moveTo('BL'); });
+  document.getElementById('btnBR').addEventListener('click', () => { moveTo('BR'); });
+  document.getElementById('btnGameA').addEventListener('click', () => startGame('A'));
+  document.getElementById('btnGameB').addEventListener('click', () => startGame('B'));
+  document.getElementById('btnTime' ).addEventListener('click', () => {
+    if (state.running) {
+      state.paused = !state.paused;
+      if (!state.paused) loop();
+      setAlert(state.paused ? 'PAUSE' : 'REPRISE');
+    } else {
+      const now = new Date();
+      setAlert(now.toTimeString().slice(0,5));
+    }
+  });
+
+  // Touch: tap a corner of the screen to move there
+  screenEl.addEventListener('touchend', (e) => {
+    if (!state.running) return;
+    const rect = screenEl.getBoundingClientRect();
+    const t = e.changedTouches[0];
+    const x = (t.clientX - rect.left) / rect.width;
+    const y = (t.clientY - rect.top)  / rect.height;
+    const c = (x < 0.5 ? 'L' : 'R');
+    const r = (y < 0.5 ? 'T' : 'B');
+    moveTo(r + c);
+  });
+
+  // Initial paint
+  installPhotogSprites();
+  moveStarToCell(state.position);
+  for (const c of POSITIONS) { paintPhotog(c, false); paintFlash(c, 'off'); }
+  render();
+})();
+</script>
+</body>
+</html>
