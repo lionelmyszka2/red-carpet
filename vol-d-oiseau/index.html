@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>À vol d'oiseau</title>
+<meta name="description" content="Le trajet d'un oiseau entre deux lieux, avec les sites survolés dans un livre pop-up.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Vol d'oiseau">
+<meta name="theme-color" content="#8ed2f4" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0c1838" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>@font-face{font-family:Grandstander;src:url(fonts/grandstander.woff2);font-weight:100 900;font-display:swap}@font-face{font-family:Figtree;src:url(fonts/figtree.woff2);font-weight:300 900;font-display:swap}</style>
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#10294a,#f3f6ff);--soft:light-dark(#3f5878,#b9c8e6);--card:light-dark(#ffffff,#13244a);--line:light-dark(#c9dbe8,#33497a);--red:#d92f2b;--redt:light-dark(#c22420,#ff9d94);--sky:light-dark(#8ed2f4,#0c1838);--h1:light-dark(#a9d8c6,#1b3160);--h2:light-dark(#74bd8f,#16294f);--h3:light-dark(#3f9a68,#10203f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;height:100dvh;overscroll-behavior:none;-webkit-text-size-adjust:100%}button{touch-action:manipulation}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,.num{font-family:Grandstander,"Comic Sans MS",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button,select,.field{min-height:46px;border-radius:12px}
+button{cursor:pointer;border:0;padding:0 16px;font-weight:600}
+.go{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#scroll{height:100%;overflow-y:auto;overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="scroll" tabindex="0" aria-label="Trajet à faire défiler">
+<style>
+#stage{position:sticky;top:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.bg{position:absolute;inset:0;pointer-events:none}
+.sky{background:linear-gradient(light-dark(#6fc4f2,#0a1430),light-dark(#d8f1fb,#26407c))}
+#dawn{background:linear-gradient(#9fd3ee,#ffd3b8)}#dusk{background:linear-gradient(#f3a08b,#ffdf9a)}
+#sun{position:absolute;width:74px;height:74px;margin:-37px;border-radius:50%;background:light-dark(#fff3b0,#f4f1df)}
+.strip{position:absolute;left:0;bottom:0;height:46%;width:calc(100% + 800px)}
+#hud{position:relative;display:flex;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) max(16px,4vw) 0}
+#hud div:last-child{text-align:right}
+#hud .num{font-size:clamp(34px,9.5vw,58px)}#hud .num small{font-size:.5em}
+#hud span{font-weight:600;font-size:15px}
+#air{position:relative;perspective:1300px;perspective-origin:50% 10%}
+#bird{position:absolute;top:2%;left:50%;width:clamp(108px,29vw,170px);z-index:5;pointer-events:none}
+#book,#book div{position:absolute;transform-style:preserve-3d}
+#book{left:50%;top:65%;width:0;height:0}
+.up{transform-origin:50% 100%;left:calc(var(--w)*-.5);width:var(--w);height:calc(var(--w)*.6);bottom:0}
+.down{transform-origin:50% 0;left:calc(var(--w)*-.5);width:var(--w);height:calc(var(--w)*.5);top:0}
+#book svg{display:block;width:100%;height:100%;overflow:visible}
+.cover{background:#b81f1f;border-radius:10px}
+.edge{left:calc(var(--w)*-.5);width:var(--w);height:9px;top:0;background:repeating-linear-gradient(#fff 0 1px,#cfd8df 1px 3px)}
+</style>
+<div id="fly"><div id="stage">
+<div class="bg sky"></div><div class="bg" id="dawn"></div><div class="bg" id="dusk"></div>
+<div class="bg"><div id="sun"></div><svg id="stars" width="100%" height="60%"></svg>
+<svg class="strip" id="s0" aria-hidden="true"><defs><pattern id="p0" width="800" height="300" patternUnits="userSpaceOnUse"><path d="M0 120C90 40 170 60 250 110S420 150 500 80 700 40 800 120V900H0Z" fill="var(--h1)"/></pattern></defs></svg>
+<svg class="strip" id="s1" aria-hidden="true"><defs><pattern id="p1" width="800" height="300" patternUnits="userSpaceOnUse"><path d="M0 170C120 110 200 190 330 160S560 90 640 140 760 190 800 170V900H0Z" fill="var(--h2)"/></pattern></defs></svg>
+<svg class="strip" id="s2" aria-hidden="true"><defs><pattern id="p2" width="800" height="300" patternUnits="userSpaceOnUse"><path d="M0 220C100 200 190 250 300 235S480 180 600 215 740 240 800 220V900H0Z" fill="var(--h3)"/></pattern></defs></svg></div>
+<div id="hud"><div><div class="num"><b id="km">0</b> <small>km</small></div><span id="left"></span></div>
+<div><div class="num" id="time">0 min</div><span id="who"></span></div></div>
+<div id="air"><div id="bird"></div><div id="book"></div></div>
+<style>
+#panel{position:relative;background:var(--card);padding:0 max(16px,4vw) calc(14px + env(safe-area-inset-bottom));height:calc(290px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+#panel>div,#panel>form{width:100%;max-width:760px;margin-inline:auto}
+#rail{position:relative;height:44px;flex:none}
+#rail i{position:absolute;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:var(--ink)}
+#rail::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--line)}
+#pos{position:absolute;left:-11px;width:calc(100% + 22px);height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer}
+#pos::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--red);border:3px solid var(--card)}
+#pos::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--red);border:3px solid var(--card)}
+#card{flex:1;overflow-y:auto}
+#card h2{font-size:clamp(23px,6vw,32px)}
+#card .off{color:var(--redt);font-weight:600;margin:3px 0 4px}
+#card p{margin:0;max-width:66ch}
+#nav{display:flex;gap:8px;padding-top:8px}#nav button{background:light-dark(#e3f1f9,#253c70)}#nav #auto{flex:1;background:var(--red);color:#fff}
+form{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+form h1{grid-column:1/-1;font-size:30px}
+form label,form label+span{line-height:1.5}form>div>label{display:block}form .field{font-weight:400}form label{font-size:14px;font-weight:600;color:var(--soft)}
+#dep{position:relative;display:block}#dep .field{padding-right:46px}#me{position:absolute;right:0;top:0;width:46px;padding:0;background:none;display:grid;place-items:center}#txt a{color:var(--redt);font-weight:600}#nav button{padding:0 14px}
+form .field,form select{display:block;width:100%;border:2px solid var(--line);background:transparent;padding:0 10px;color:var(--ink)}
+form option{color:#10294a;background:#fff}form button{align-self:end}
+#msg{grid-column:1/-1;font-size:14.5px;margin:0;color:var(--soft)}
+@media(min-width:700px){form{grid-template-columns:1fr 1fr 1fr auto}#panel{height:250px}}
+@media(max-height:620px){#panel{height:calc(284px + env(safe-area-inset-bottom))}#hud .num{font-size:30px}}
+[hidden]{display:none!important}
+</style>
+<div id="panel"><div id="rail"><input type="range" id="pos" min="0" max="1000" value="0" aria-label="Position sur le trajet"></div>
+<form id="trip" autocomplete="off"><h1>À vol d'oiseau</h1>
+<div><label for="from">Départ</label><span id="dep"><input class="field" id="from" required maxlength="80"><button type="button" id="me" aria-label="Partir de ma position"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d92f2b" stroke-width="2.4"><circle cx="12" cy="12" r="6"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg></button></span></div>
+<label>Arrivée<input class="field" id="to" required maxlength="80"></label>
+<label>Oiseau<select id="sp"></select></label>
+<button class="go" id="gen">Tracer le vol</button><p id="msg" role="status"></p></form>
+<div id="card" hidden><h2 id="name"></h2><p class="off" id="off"></p><p id="txt"></p></div>
+<div id="nav"><button id="prev" aria-label="Site précédent">‹</button><button id="auto">Vol automatique</button><button id="gps" aria-pressed="false">Me suivre</button><button id="next" aria-label="Site suivant">›</button></div></div>
+</div></div>
+<style>
+#log{position:relative;background:#d92f2b;color:#fff;padding:44px max(16px,5vw) 60px}
+#log>*{max-width:1000px;margin-inline:auto}
+#log h2{font-size:clamp(34px,8vw,50px);margin-bottom:8px}
+#log ol{list-style:none;padding:0;margin-block:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 34px}
+#log li{display:grid;grid-template-columns:74px 1fr;gap:12px;padding:12px 0;border-top:2px solid #ffffff55}
+#log li .num{font-size:28px}#log a{color:#fff;font-weight:600;font-size:18px}#log li span{display:block}
+#log .note{font-size:15px;max-width:66ch;margin-inline:auto}
+#top{background:#fff;color:#10294a}
+</style>
+<section id="log"><h2>Carnet de vol</h2><p id="sum"></p><ol id="list"></ol>
+<p><button id="top">Revenir au départ</button></p>
+<p class="note">Distances calculées sur la ligne la plus courte entre les deux points. Pour un trajet que vous saisissez, les sites et les textes viennent de Wikipédia (licence CC BY-SA 4.0) et les communes de geo.api.gouv.fr. Pour le trajet de démonstration, les textes sont rédigés par Claude. Vérifiez les horaires avant une visite. Au volant, confiez l'appli au passager.</p></section>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>(x=cl(x),x*x*(3-2*x));
+const BIRDS={hirondelle:{l:'Hirondelle',v:45,b:'#1d3f86',w:'#2c5cba',u:'#fff4e4',f:1,n:0,k:'#c9432e'},grue:{l:'Grue cendrée',v:55,b:'#8c9bab',w:'#5d6d80',u:'#c6d0d9',f:0,n:34,k:'#2b333d'},oie:{l:'Oie cendrée',v:65,b:'#a08d78',w:'#7b6956',u:'#efe6da',f:0,n:20,k:'#a08d78'},pigeon:{l:'Pigeon voyageur',v:75,b:'#7d8fae',w:'#a9b8d0',u:'#d8e0ec',f:0,n:3,k:'#3f7f74'}};
+/* ---------- trajet d'exemple ---------- */
+const DEMO={from:{n:'Montbeugny',lat:46.531,lon:3.512},to:{n:'Grièges',lat:46.2553,lon:4.8516},sites:[
+{n:'Le PAL',lat:46.475,lon:3.648,k:'zoo',t:"Des montagnes russes d'un côté, des éléphants de l'autre : le parc réunit attractions et animaux en pleine campagne bourbonnaise, à Saint-Pourçain-sur-Besbre."},
+{n:'Abbaye de Sept-Fons',lat:46.535,lon:3.69,k:'abbaye',t:"Des moines trappistes y vivent encore, entre prière et travail. L'abbaye est connue pour les produits alimentaires vendus à son nom, dont la Germalyne."},
+{n:'Pont-canal de Digoin',lat:46.479,lon:3.975,k:'pont',t:"Ici, les bateaux passent au-dessus de la Loire. Onze arches de pierre, bâties dans les années 1830, portent le canal latéral d'une rive à l'autre."},
+{n:'Basilique de Paray-le-Monial',lat:46.45,lon:4.121,k:'cathedrale',t:"Un chef-d'œuvre roman posé au bord de la Bourbince. Sa silhouette donne une idée, en plus petit, de la grande abbatiale disparue de Cluny."},
+{n:'Charolles',lat:46.435,lon:4.275,k:'ville',t:"Des ponts, des canaux et les tours de l'ancien château des comtes de Charolais. Vus du ciel, les points blancs dans les prés sont les fameuses vaches charolaises."},
+{n:'Château de La Clayette',lat:46.2906,lon:4.3056,k:'chateaupont',t:"Un château du XIVe siècle entouré de douves, au bord d'un étang de trente hectares. Louis XI et François Ier y ont fait étape."},
+{n:'Arboretum de Pézanin',lat:46.3518,lon:4.488,k:'foret',t:"En 1903, le botaniste Philippe de Vilmorin plante autour d'un étang des arbres venus de loin. La collection s'étend aujourd'hui sur 27 hectares."},
+{n:'Château de Saint-Point',lat:46.337,lon:4.612,k:'chateau',t:"La demeure de Lamartine, au creux d'un vallon du Haut-Mâconnais. Le poète y écrivait et y recevait ; il repose au village, près de l'église."},
+{n:'Abbaye de Cluny',lat:46.434,lon:4.659,k:'ruines',t:"Son abbatiale a été la plus grande église de la chrétienté jusqu'à la reconstruction de Saint-Pierre de Rome. Il en subsiste un bras du transept et le haut clocher de l'Eau bénite."},
+{n:'Berzé-le-Châtel',lat:46.384,lon:4.701,k:'fort',t:"Une forteresse médiévale hérissée de tours, juchée au-dessus de ses vignes. Elle surveillait la route de Cluny."},
+{n:'Roche de Solutré',lat:46.299,lon:4.719,k:'roche',t:"Une proue de calcaire à 493 mètres, dressée sur les vignes de Pouilly-Fuissé. Des chasseurs de la Préhistoire abattaient chevaux et rennes à son pied."},
+{n:'Le Moulin-à-Vent',lat:46.2,lon:4.724,k:'moulin',t:"Il ne moud plus de grain, mais il a donné son nom à un cru du Beaujolais. On le trouve à Romanèche-Thorins, au milieu des vignes."},
+{n:'Mâcon',lat:46.306,lon:4.833,k:'pont',t:"Le pont Saint-Laurent enjambe la Saône au pied de la ville natale de Lamartine. Pour l'oiseau, il n'y a plus qu'à descendre la rivière jusqu'à Grièges."}]};
+/* ---------- géométrie ---------- */
+const rad=x=>x*Math.PI/180,ER=6371;
+const hav=(a,b)=>{const p=rad(a.lat),q=rad(b.lat),s=Math.sin((q-p)/2)**2+Math.cos(p)*Math.cos(q)*Math.sin(rad(b.lon-a.lon)/2)**2;return 2*Math.asin(Math.sqrt(s))};
+const brg=(a,b)=>{const p=rad(a.lat),q=rad(b.lat),d=rad(b.lon-a.lon);return Math.atan2(Math.sin(d)*Math.cos(q),Math.cos(p)*Math.sin(q)-Math.sin(p)*Math.cos(q)*Math.cos(d))};
+const at=(a,b,f)=>{const d=hav(a,b)*f,t=brg(a,b),p=rad(a.lat),y=Math.asin(Math.sin(p)*Math.cos(d)+Math.cos(p)*Math.sin(d)*Math.cos(t));return{lat:y*180/Math.PI,lon:a.lon+Math.atan2(Math.sin(t)*Math.sin(d)*Math.cos(p),Math.cos(d)-Math.sin(p)*Math.sin(y))*180/Math.PI}};
+const track=(a,b,s)=>{const d=hav(a,s),g=brg(a,s)-brg(a,b),x=Math.asin(Math.sin(d)*Math.sin(g));return{km:Math.atan2(Math.sin(d)*Math.cos(g),Math.cos(d))*ER,off:x*ER}};
+/* ---------- papier découpé (repère 400 x 240, sol en y=240) ---------- */
+const R=(x,y,w,h,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`,P=(d,f)=>`<path d="${d}" fill="${f}"/>`,C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const cut=s=>`<g stroke="#fff" stroke-width="7" stroke-linejoin="round">${s}</g>${s}`,SH='#10294a2e',GL='#2b3f63';
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const win=(x,y,w=8,h=14,f=GL)=>P(`M${x-w/2} ${y+h}V${y+w/2}a${w/2} ${w/2} 0 0 1 ${w} 0V${y+h}Z`,f);
+const cone=(x,w,h,c)=>P(`M${x-w/2} ${h}L${x} ${h-w*1.55}L${x+w/2} ${h}Z`,c)+P(`M${x} ${h-w*1.55}L${x+w/2} ${h}H${x}Z`,SH);
+const tower=(x,w,h,p,cr)=>{const y=240-h;return R(x-w/2,y,w,h,p.w)+R(x+w*.08,y,w*.42,h,SH)+win(x-w*.1,y+16)+(h>90?win(x-w*.1,y+52):'')+(cr?rep(4,i=>R(x-w/2-3+i*(w+6)/4+1,y-11,(w+6)/4-4,12,p.w))+R(x-w/2-3,y-2,w+6,7,p.w):cone(x,w+10,y+2,p.r))};
+const rnd=(x,h,c='#2f8f5b',r=h*.36)=>R(x-3,240-h*.55,6,h*.55,'#7a4b32')+C(x,240-h*.66,r,c)+P(`M${x} ${240-h*.66-r}a${r} ${r} 0 0 1 0 ${2*r}Z`,SH);
+const fir=(x,h,c='#1f6f55')=>R(x-3,226,6,14,'#7a4b32')+rep(3,i=>P(`M${x-h*(.3-i*.06)} ${230-i*h*.24}L${x} ${230-h*(.42+i*.26)}L${x+h*(.3-i*.06)} ${230-i*h*.24}Z`,c))+P(`M${x} ${230-h*.94}L${x+h*.3} 230H${x}Z`,SH);
+const house=(x,w,h,p,tb)=>{const y=240-h;return R(x,y,w,h,p.w)+(tb?`<path d="M${x+4} ${y+4}L${x+w-4} ${y+h*.45}M${x+w-4} ${y+4}L${x+4} ${y+h*.45}M${x} ${y+h*.48}H${x+w}M${x+w/2} ${y}V240" stroke="${p.a}" stroke-width="4" fill="none"/>`:'')+P(`M${x-5} ${y+2}L${x+w/2} ${y-w*.7}L${x+w+5} ${y+2}Z`,p.r)+P(`M${x+w/2} ${y-w*.7}L${x+w+5} ${y+2}H${x+w/2}Z`,SH)+R(x+w*.18,y+h*.6,w*.24,h*.2,GL)+R(x+w*.6,y+h*.62,w*.24,h*.38,p.a)};
+const water=(c='#3aa0cf',y=214)=>P(`M0 ${y}q12.5-12 25 0${rep(15,()=>'t25 0')}V240H0Z`,c);
+const hills=(a,b)=>P('M0 150C60 100 120 110 190 140S330 90 400 130V240H0Z',a)+P('M0 190C80 150 160 190 240 175S350 150 400 180V240H0Z',b);
+const cas=(p,s=0)=>R(110,140,180,100,p.w)+P('M104 142L126 92H274L296 142Z',p.r)+rep(3,i=>R(140+i*48,112,24,30,p.w)+cone(152+i*48,30,113,p.r)+win(152+i*48,120,9,16))+rep(6,i=>win(132+i*27.5,156,10,20))+rep(5,i=>win(146+i*27.5,196,10,18))+win(200,196,24,44,p.a)+tower(104,44,128,p)+tower(296,44,128,p)+(s?'':tower(58,30,84,p)+tower(342,30,84,p));
+const bush=c=>P(`M0 240V222q14-20 30-6 14-22 34-4 16-14 30 4 10-8 20 0V240Z`,c)+P(`M286 240V222q14-18 28-4 16-24 36-4 14-16 30-2 12-6 20 4V240Z`,c);
+const M={
+ville:p=>[cut(house(20,50,60,p)+house(330,50,70,p)+tower(200,40,168,{...p,w:'#e7d3a8'})+C(200,110,13,'#fff')+R(199,101,2,10,GL)+R(200,109,8,2,GL)),cut(house(48,58,92,p,1)+house(112,54,76,{...p,w:'#f6c667'},1)+house(236,56,84,{...p,w:'#f2a48d'},1)+house(298,56,98,p,1)),cut(rnd(24,60)+rnd(376,66)+rnd(206,38,'#58ab5f'))],
+fort:p=>[cut(tower(200,58,166,p,1)),cut(R(70,150,260,90,p.w)+rep(13,i=>R(72+i*20,140,12,12,p.w))+tower(76,56,128,p,p.q)+tower(324,56,128,p,p.q)+tower(166,34,112,p)+tower(234,34,112,p)+win(200,182,34,58,p.a)),cut(bush('#2f8f5b'))],
+chateau:p=>[cut(rnd(30,120,'#58ab5f')+rnd(370,130,'#58ab5f')+rnd(84,100)+rnd(320,100)),cut(cas(p)),cut(rep(4,i=>P(`M${24+i*28} 240l11-${46}l11 46Z`,'#2f8f5b')+P(`M${270+i*28} 240l11-46l11 46Z`,'#2f8f5b')))],
+chateaupont:p=>[cut(rnd(40,130,'#58ab5f')+rnd(92,110)+rnd(330,130)+rnd(376,110,'#58ab5f')),cut(tower(52,34,150,p)+tower(120,34,150,p)+R(60,118,54,122,p.w)+P('M54 120L70 78H104L120 120Z',p.r)+rep(2,i=>win(76+i*22,134,11,20))+R(120,142,262,58,p.w)+P('M120 144L132 118H372L384 144Z',p.r)+rep(9,i=>win(148+i*27,154,10,20))+rep(5,i=>P(`M${124+i*52} 240V198h50V240H${170+i*52}a19 28 0 0 0-38 0Z`,p.w))),cut(water())],
+pont:p=>[cut(rnd(30,120)+rnd(370,120)+rnd(330,90,'#58ab5f')),cut(R(0,136,400,18,p.w)+rep(5,i=>P(`M${i*80} 240V150h80V240h-10V200a30 34 0 0 0-60 0V240Z`,p.w)+P(`M${i*80+70} 240V200a30 34 0 0 0-9-24V160h19V240Z`,SH))),cut(water()+P('M150 214h70l-12 18h-46Z',p.a)+P('M182 212V160l34 48Z','#fff3d6'))],
+cathedrale:p=>[cut(rep(4,i=>P(`M${60+i*22} 240V${176-i*14}h10V240Z`,p.w)+P(`M${330-i*22} 240V${176-i*14}h10V240Z`,p.w))),cut(R(126,30,46,210,p.w)+R(228,46,46,194,p.w)+R(154,30,18,210,SH)+R(256,46,18,194,SH)+rep(2,i=>P(`M${126+i*102} ${32+i*16}l6-16l8 16l7-16l8 16l7-16l10 16Z`,p.w))+P('M172 100L200 62L228 100V240H172Z',p.w)+C(200,124,20,p.a)+C(200,124,13,'#f6c667')+C(200,124,6,GL)+rep(2,i=>win(140+i*102,64,9,38)+win(156+i*102,64,9,38))+rep(5,i=>win(112+i*44,190,26+(i==2)*8,50)+win(112+i*44,204,12,36,p.a))+R(92,178,34,62,p.w)+R(274,178,34,62,p.w)+win(109,192,20,48)+win(291,192,20,48)),cut(rnd(30,70)+rnd(62,46,'#58ab5f')+rnd(368,74)+rnd(334,48,'#58ab5f'))],
+abbaye:p=>[cut(rnd(330,130)+rnd(374,110,'#58ab5f')+rnd(24,110,'#58ab5f')),cut(R(74,100,52,140,p.w)+R(104,100,22,140,SH)+cone(100,62,102,p.r)+win(90,118,10,24)+win(110,118,10,24)+R(126,152,110,88,p.w)+P('M126 154L140 112H226L240 154Z',p.r)+rep(4,i=>win(146+i*24,166,11,28))+R(236,186,130,54,p.w)+P('M232 188L244 166H360L372 188Z',p.r)+rep(5,i=>win(250+i*25,200,17,40))),cut(water('#3aa0cf',222)+rnd(40,60))],
+foret:()=>[cut(rep(7,i=>rnd(20+i*60,150+(i%3)*22,['#58ab5f','#2f8f5b','#87b84c'][i%3]))),cut(rep(5,i=>rnd(44+i*78,130+(i%2)*34,['#2f8f5b','#1f6f55','#d99a35'][i%3]))),cut(P('M176 240V206l-6-14 4-12 12-4-4-16 2-1 6 14 6-14 2 1-3 17 9 12 34 2 8 8V240h-6V216l-34-2V240Z','#a5633a')+bush('#1f6f55'))],
+vigne:p=>[cut(P('M0 190Q120 130 260 170T400 150V240H0Z','#a9c95a')+rep(9,i=>P(`M${i*46} 240L${70+i*32} 158h5L${i*46+16} 240Z`,'#6d9a3a'))),cut(house(230,64,58,p)+tower(312,30,86,p)+rnd(60,70)),cut(rep(6,i=>R(30+i*66,176,5,64,'#7a4b32')+C(24+i*66,184,17,'#4f9a4a')+C(46+i*66,188,16,'#6fb04f')+rep(6,j=>C(28+i*66+(j%3)*7-(j>2)*-3.5*(j<5),204+(j>2)*8+(j>4)*8,5,'#7b3f8f'))))],
+zoo:()=>[cut(rnd(40,150,'#87b84c')+rnd(120,120)+rnd(350,150)),cut(P('M150 240V160q0-14 16-14h46L238 50q-2-16 12-18l4-10 4 10 22 14-3 9-20 2-14 106V240h-13V192h-46V240Z','#f3b73f')+[[176,162],[196,168],[222,130],[230,96],[166,180],[214,160],[238,70]].map(a=>C(a[0],a[1],6,'#a5633a')).join('')+C(258,42,2.6,GL)+P('M300 240V204q0-32 34-32h26q30 0 30 34V240h-15V218h-34V240Z','#8f9fb5')+P('M322 176q-34-10-38 20-2 26-12 34l8 4q14-10 14-30l22 4Z','#8f9fb5')+C(318,192,12,'#7687a0')+C(300,188,2.4,GL)),cut(bush('#2f8f5b'))],
+jardin:p=>[cut(cas(p,1)),cut(rep(5,i=>C(56+i*72,196,19,i%2?'#58ab5f':'#2f8f5b')+C(56+i*72,170,12,i%2?'#58ab5f':'#2f8f5b')+R(52+i*72,212,8,28,'#7a4b32'))),cut(R(0,214,400,26,'#1f6f55')+rep(20,i=>C(10+i*20,214,7,['#e8503f','#f6c667','#fff','#f29bb2'][i%4])))],
+montagne:p=>[cut(P('M0 240L90 70L170 190L250 40L400 240Z','#7f93b5')+P('M250 40L400 240H270Z',SH)+P('M90 70L62 122l18-8 12 14 12-12 16 4ZM250 40L206 104l22-8 20 18 18-18 26 8Z','#fff')),cut(rep(7,i=>fir(26+i*58,80+(i%3)*22,i%2?'#1f6f55':'#2f8f5b'))+house(180,46,34,p)),cut(bush('#2f8f5b'))],
+roche:p=>[cut(P('M0 240V206Q110 190 180 128L292 62Q306 56 310 70L318 150Q350 200 400 214V240Z','#8fb565')+P('M176 132L292 62Q306 56 310 70L318 150L290 146L268 156L244 146L222 158L200 148L172 160Z','#ead9b4')+P('M292 62Q306 56 310 70L318 150L290 146Z','#c9b083')+rep(5,i=>P(`M${196+i*21} ${128-i*11}l5-2l-2 ${26+i*8}h-5Z`,'#c9b083'))),cut(P('M0 240V204Q200 176 400 206V240Z','#a9c95a')+rep(9,i=>P(`M${i*46} 240L${70+i*32} 196h5L${i*46+16} 240Z`,'#6d9a3a'))+house(52,44,40,p)+rnd(118,46)+rnd(352,56,'#58ab5f')),cut(rep(6,i=>R(30+i*66,196,5,44,'#7a4b32')+C(24+i*66,202,14,'#4f9a4a')+C(44+i*66,205,13,'#6fb04f')))],
+volcan:()=>[cut(P('M-0 240Q110 200 150 90q50 18 100 0Q290 200 400 240Z','#5da35a')+P('M150 90q50 34 100 0q-50-18-100 0Z','#3a5c46')+P('M250 90Q290 200 400 240H230Z',SH)),cut(P('M0 240Q60 220 86 164q22 10 44 0Q150 224 220 240Z','#87b84c')+P('M250 240Q300 216 318 180q18 8 34 0Q370 220 400 232V240Z','#4c8f55')),cut(rep(6,i=>fir(20+i*72,50+(i%2)*14)))],
+lac:p=>[cut(P('M0 240V150L80 90L160 160L260 80L400 170V240Z','#7fa8b8')+rep(6,i=>fir(20+i*72,90))),cut(water('#58b6dc',196)+P('M160 204h96l-16 20h-64Z',p.a)+P('M206 200V96l58 100Z','#fff3d6')+P('M200 200V112l-38 86Z',p.r)),cut(water('#2c84b8',220))],
+mer:()=>[cut(P('M210 240L236 168 300 150 400 160V240Z','#b98f6a')+P('M290 156l8-104h30l8 104Z','#fff')+P('M296 92l2-20h30l2 20ZM291 134l2-20h40l2 20Z','#e8503f')+R(294,30,38,22,'#f6c667')+cone(313,46,32,'#e8503f')),cut(water('#58b6dc',200)+P('M70 208h100l-16 22h-68Z','#e8503f')+P('M118 204V110l52 90Z','#fff3d6')+P('M112 204V124l-34 78Z','#f6c667')),cut(water('#2c84b8',218))],
+musee:p=>[cut(rnd(36,120)+rnd(366,126,'#58ab5f')),cut(R(60,130,280,96,p.w)+R(76,142,248,84,GL)+rep(7,i=>R(80+i*38,136,14,90,p.w)+R(88+i*38,136,6,90,SH))+P('M48 132L200 66L352 132Z',p.w)+P('M88 126L200 78L312 126Z',p.a)+R(48,222,304,18,p.w)),cut(rnd(20,56)+rnd(380,60))],
+ruines:p=>[cut(rnd(50,110,'#87b84c')+rnd(350,100)),cut(rep(3,i=>P(`M${60+i*86} 240V${110+i*14}h86V240h-16V${180+i*6}a27 32 0 0 0-54 0V240Z`,p.w)+P(`M${130+i*86} 240V${130+i*14}h16V240Z`,SH))+P('M318 240V168l8 6 8-10 8 8V240Z',p.w)),cut(R(40,218,46,22,p.w)+R(300,224,60,16,p.w)+bush('#6d9a3a'))],
+grotte:()=>[cut(rnd(60,170,'#2f8f5b')+rnd(330,170)),cut(P('M20 240Q40 130 120 100T270 80Q360 110 384 240Z','#b9a184')+P('M270 80Q360 110 384 240H300Z',SH)+P('M130 240Q136 154 200 150T274 240Z','#22304d')+P('M160 160l8 30 8-34ZM196 150l8 34 8-33ZM230 156l6 28 8-20Z','#b9a184')),cut(bush('#2f8f5b'))],
+moulin:p=>[cut(rnd(50,90)+rnd(350,100,'#87b84c')),cut(P('M160 240L174 120h52l14 120Z',p.w)+P('M204 120h22l14 120h-30Z',SH)+cone(200,64,122,p.r)+win(200,206,18,34,p.a)+rep(4,i=>`<g transform="rotate(${i*90+22} 200 112)"><rect x="197" y="30" width="6" height="82" fill="#7a4b32"/><rect x="203" y="32" width="20" height="62" fill="#fff3d6"/></g>`)),cut(rep(16,i=>P(`M${i*26} 240l5-32l7 32Z`,'#e3b23c')))]
+};
+const PAL=[{w:'#f3e3c3',r:'#3b5f8f',a:'#c9432e'},{w:'#e9d5b0',r:'#c9542f',a:'#7a4b32',q:1},{w:'#f7ead2',r:'#2f4c6f',a:'#a5633a'},{w:'#dfe3e6',r:'#4b5f7d',a:'#c9432e'}];
+const FLOOR={mer:'#2c84b8',lac:'#2c84b8',chateaupont:'#2f8fc0',pont:'#2f8fc0',vigne:'#a9c95a',roche:'#a9c95a',moulin:'#e9c65a',ville:'#e6cf9f',musee:'#e6cf9f',cathedrale:'#dccaa2'};
+const SKY=['#ffd36b','#8ed2f4','#ff9f80','#a7dcd0','#f7b2c4'];
+function scene(s,i){const k=M[s.k]?s.k:'ville',L=M[k](PAL[(i*3+s.n.length)%4]),f=FLOOR[k]||'#7dbb62',v=t=>`<svg viewBox="0 0 400 ${t}" preserveAspectRatio="none" aria-hidden="true">`,wet=/mer|lac|pont/.test(k);
+$('book').innerHTML=`<div class="down cover" data-f="1" style="width:calc(var(--w)*1.05);left:calc(var(--w)*-.525);height:calc(var(--w)*.525)"></div><div class="down" data-f="0">${v(200)}${R(0,0,400,200,f)}${wet?rep(5,j=>`<path d="M${20+j*30} ${40+j*32}q15-9 30 0t30 0t30 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" transform="translate(${j%2*160} 0)"/>`):P('M184 0h32Q214 90 262 200H130Q190 90 184 0Z','#ffffff8c')}${P('M0 0H400V26Q200 48 0 26Z',SH)}</svg></div><div class="edge" data-e="1"></div>
+<div class="up cover" data-u="0" style="width:calc(var(--w)*1.05);left:calc(var(--w)*-.525);height:calc(var(--w)*.625)" data-z="-3"></div><div class="up" data-u="0" data-z="0">${v(240)}${R(0,0,400,240,SKY[i%5])}${C(330-(i%3)*110,58,26,'#fff8d8')}${P('M40 70q4-18 24-14 12-18 30 0 20-4 20 14ZM250 96q4-14 20-12 10-14 26 2 16-2 16 10Z','#fff')}${hills('#9fd0b4','#6fb58b')}</svg></div>`+L.map((x,j)=>`<div class="up" data-u="${j+1}" data-z="${[.11,.25,.4][j]}">${v(240)}${x}</svg></div>`).join('')}
+/* ---------- oiseau ---------- */
+function drawBird(b){$('bird').innerHTML=`<svg viewBox="-80 -62 170 124" style="overflow:visible;display:block" aria-hidden="true"><g id="wf" style="transform-origin:0 -4px"><path d="M-16-4L-4-58Q22-40 20-4Z" fill="${b.w}" opacity=".75"/></g>${b.f?`<path d="M-26 2L-78-12L-44 4L-78 20Z" fill="${b.b}"/>`:`<path d="M-26 0L-62-6L-66 8L-26 10Z" fill="${b.w}"/>`}${b.n>30?`<path d="M-30 8L-78 14L-30 12Z" fill="#2b333d"/>`:''}<path d="M-34 4Q-14-18 18-12L${30+b.n} -9V3L18 12Q-14 20-34 4Z" fill="${b.b}"/><path d="M-30 6Q-6 10 ${24+b.n*.4} 3L18 12Q-14 20-30 6Z" fill="${b.u}"/><circle cx="${34+b.n}" cy="-4" r="11" fill="${b.k}"/><path d="M${43+b.n}-8L${60+b.n*.6} -1L${43+b.n} 3Z" fill="#f0a531"/><circle cx="${37+b.n}" cy="-6" r="2.4" fill="#fff"/><g id="wn" style="transform-origin:0 -2px"><path d="M-22 0L-18-60Q16-46 18 0Z" fill="${b.w}"/><path d="M-22 0L-18-60Q-6-54-4 0Z" fill="#fff" opacity=".28"/></g></svg>`}
+/* ---------- état ---------- */
+let watch=0,T,K,D,N,unit=700,cur=-1,auto=0,sp='pigeon',vh=0;
+const sc=$('scroll'),nf=n=>Math.round(n).toLocaleString('fr-FR');
+const dur=km=>{const m=Math.round(km/BIRDS[sp].v*60);return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+const side=o=>Math.abs(o)<1.5?'Juste sous vos ailes':`À ${nf(Math.abs(o))} km sur ${o>0?'la droite':'la gauche'}`;
+function load(t){T=t;D=hav(t.from,t.to)*ER;const lim=cl(10+D*.06,10,25);
+ T.S=t.sites.filter(s=>s&&s.n&&isFinite(s.lat)&&isFinite(s.lon)).map(s=>({...s,n:String(s.n),t:String(s.t||''),...track(t.from,t.to,s)})).filter(s=>s.km>D*.005&&s.km<D*.995&&Math.abs(s.off)<=lim).sort((a,b)=>a.km-b.km);
+ N=T.S.length;K=[0,...T.S.map(s=>s.km),D];cur=-1;
+ $('rail').querySelectorAll('i').forEach(e=>e.remove());$('pos').insertAdjacentHTML('beforebegin',K.map(k=>`<i style="left:${k/D*100}%"></i>`).join(''));
+ $('list').replaceChildren(...T.S.map(s=>{const li=document.createElement('li'),n=document.createElement('div'),d=document.createElement('div'),a=document.createElement('a'),q=document.createElement('span');n.className='num';n.textContent=nf(s.km);a.textContent=s.n;a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.w?s.lat+','+s.lon:s.n);a.target='_blank';a.rel='noopener';q.textContent=side(s.off);d.append(a,q);li.append(n,d);return li}));
+ facts();size()}
+function facts(){$('sum').textContent=`De ${T.from.n} à ${T.to.n} : ${nf(D)} km en ligne droite, ${dur(D)} de vol pour ${N} site${N>1?'s':''}. Touchez un nom pour l'ouvrir dans Google Maps.`;$('who').textContent=`${BIRDS[sp].l}, ${BIRDS[sp].v} km/h`}
+function size(){vh=sc.clientHeight;unit=Math.max(520,vh*.95);$('stage').style.height=vh+'px';$('fly').style.height=(N+1)*unit+vh+'px';
+ for(let i=0;i<3;i++){const h=vh*.46+190-i*20,e=$('s'+i);e.style.height=h+'px';if(!e.querySelector('rect'))e.insertAdjacentHTML('beforeend',`<rect width="100%" height="100%" fill="url(#p${i})"/>`);$('p'+i).setAttribute('height',1400)}
+ const a=$('air');$('book').style.setProperty('--w',Math.min(a.clientWidth*.8,a.clientHeight*.88,640)+'px');draw()}
+const uOf=km=>{let i=0;while(i<N&&K[i+1]<km)i++;const f=cl((km-K[i])/((K[i+1]-K[i])||1));let a=0,b=1;for(let j=0;j<18;j++){const m=(a+b)/2;sm(m)<f?a=m:b=m}return i+a};
+function text(i){const f=i===0,s=T.S[i-1];$('trip').hidden=!f;$('rail').hidden=f&&innerWidth<700;$('panel').style.paddingTop=$('rail').hidden?'14px':0;$('card').hidden=f;if(f)return;$('card').scrollTop=0;
+ $('name').textContent=s?s.n:T.to.n;$('off').textContent=s?`Kilomètre ${nf(s.km)}. ${side(s.off)}`:'Atterrissage';$('txt').textContent=s?s.t+(s.w?' ':''):`${nf(D)} km en ligne droite, ${dur(D)} de vol et ${N} sites aperçus. Le carnet de vol se trouve juste en dessous.`;if(s?.w){const l=document.createElement('a');l.href='https://fr.wikipedia.org/wiki/'+encodeURIComponent(s.w.replace(/ /g,'_'));l.target='_blank';l.rel='noopener';l.textContent='Wikipédia';$('txt').append(l)}}
+function draw(){if(!T)return;const u=cl(sc.scrollTop/unit,0,N+1),i=Math.round(u),j=Math.min(N,Math.floor(u)),km=K[j]+(K[j+1]-K[j])*sm(u-j),t=km/D;
+ if(i!==cur){cur=i;scene(i===0?{n:T.from.n,k:'ville'}:i>N?{n:T.to.n,k:T.to.k||'ville'}:T.S[i-1],i);text(i)}
+ const d=u-i,o=calm||watch?1:1-sm((Math.abs(d)-.2)/.28),W=parseFloat($('book').style.getPropertyValue('--w')),dep=W*.5;
+ $('book').style.transform=`rotateX(${-25+(1-o)*-8}deg) rotateY(${calm?-8:-8-d*24}deg)`;
+ for(const e of $('book').children){const q=e.dataset;if(q.f)e.style.transform=`translateY(${q.f==='1'?11:0}px) rotateX(90deg)`;else if(q.e)e.style.transform=`translateZ(${dep}px)`;
+  else{const n=+q.u,op=cl(o*1.45-n*.13),z=+q.z,lie=3+n*1.2;e.style.transform=`translate3d(0,${-(1-op)*lie}px,${z<0?z:z*W}px) rotateX(${-90*(1-sm(op))}deg)`+(n&&op<1?` scaleY(${Math.min(1,(.5-Math.max(0,z))/.6+(1-(.5-Math.max(0,z))/.6)*op)})`:n===0&&op<1?` scaleY(${.82+.18*op})`:'')}}
+ $('km').textContent=nf(km);$('time').textContent=dur(km);$('left').textContent=km>D-.5?'Arrivée':`encore ${nf(D-km)} km`;
+ $('dawn').style.opacity=cl(1-t*4)*night();$('dusk').style.opacity=cl((t-.65)*3)*night();
+ $('sun').style.left=8+t*84+'%';$('sun').style.top=34-Math.sin(t*Math.PI)*22+'%';
+ const x=u*620;[.16,.4,.85].forEach((v,q)=>$('s'+q).style.transform=`translateX(${-(x*v)%800}px)`);
+ if(document.activeElement!==$('pos')||!drag)$('pos').value=t*1000;
+ $('pos').setAttribute('aria-valuetext',nf(km)+' km');
+ if(!calm){const fl=Math.sin(u*34+performance.now()/210*(auto?1:.35)),s=.25+.75*(fl+1)/2;$('wn').style.transform=`scaleY(${s*1.5-.5})`;$('wf').style.transform=`scaleY(${s*1.3-.3})`;$('bird').style.transform=`translate(${-50+Math.sin(u*2.1)*42}%,${fl*-4}px) rotate(${-4+Math.cos(u*3)*6}deg)`}else $('bird').style.transform='translate(-50%,0)'}
+const dark=()=>{const a=document.documentElement.dataset.theme;return a?a==='dark':matchMedia('(prefers-color-scheme:dark)').matches},night=()=>dark()?0:1;
+const stars=()=>{$('stars').innerHTML=dark()?rep(46,i=>`<circle cx="${(i*37.7)%100}%" cy="${(i*61.3)%100}%" r="${1+i%3*.6}" fill="#fff"/>`):'';draw()};
+/* ---------- commandes ---------- */
+let drag=false,ap=0,last=0;
+const stop=()=>{auto=0;$('auto').textContent='Vol automatique'},goTo=i=>{stop();sc.scrollTo({top:cl(i,0,N+1)*unit,behavior:calm?'auto':'smooth'})};
+$('auto').onclick=()=>{if(auto)return stop();if(sc.scrollTop>=(N+1)*unit-4)sc.scrollTop=0;auto=1;ap=sc.scrollTop;$('auto').textContent='Pause'};
+$('prev').onclick=()=>goTo(Math.round(sc.scrollTop/unit)-1);$('next').onclick=()=>goTo(Math.round(sc.scrollTop/unit)+1);$('top').onclick=()=>goTo(0);
+for(const e of['wheel','touchmove'])sc.addEventListener(e,()=>auto&&stop(),{passive:true});
+$('pos').onpointerdown=()=>{drag=true;stop()};$('pos').onpointerup=$('pos').onchange=()=>drag=false;
+$('pos').oninput=e=>{stop();sc.scrollTop=uOf(e.target.value/1000*D)*unit};
+sc.addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();goTo(Math.round(sc.scrollTop/unit)+(e.key==='ArrowRight'?1:-1))}});
+function loop(n){const dt=Math.min(60,n-last);last=n;if(auto){const u=ap/unit,near=Math.abs(u-Math.round(u))<.17;ap+=unit*dt/1000*(near&&u>.17?.045:.3);sc.scrollTop=ap;if(u>=N+1)stop()}if(sc.scrollTop<=(N+1)*unit+vh)draw();requestAnimationFrame(loop)}
+$('sp').innerHTML=Object.entries(BIRDS).map(([k,b])=>`<option value="${k}">${b.l} (${b.v} km/h)</option>`).join('');
+const setBird=k=>{sp=BIRDS[k]?k:'pigeon';$('sp').value=sp;drawBird(BIRDS[sp]);if(T){facts();draw()}};
+$('sp').onchange=e=>{setBird(e.target.value);save()};
+const save=()=>{try{localStorage.vol=JSON.stringify({from:T.from,to:T.to,sites:T.sites,sp})}catch{}};
+/* ---------- recherche des sites : geo.api.gouv.fr et Wikipédia ---------- */
+const say=t=>$('msg').textContent=t,solo=navigator.standalone||matchMedia('(display-mode:standalone)').matches,ios=/iPhone|iPad/.test(navigator.userAgent);
+const HINT=ios&&!solo?"Pour l'installer : bouton Partager de Safari, puis « Sur l'écran d'accueil ».":'Glissez le doigt vers le haut pour vous envoler.';
+const get=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw{code:'reseau'};return await r.json()}catch(e){throw e?.code&&typeof e.code==='string'?e:{code:'reseau'}}finally{clearTimeout(t)}};
+const wiki=p=>get('https://fr.wikipedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',formatversion:2,origin:'*',maxlag:5,...p}));
+const pool=async(L,n,f)=>{const out=[];let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<L.length){const k=i++;out[k]=await f(L[k])}}));return out};
+const batch=(L,n)=>Array.from({length:Math.ceil(L.length/n)},(_,i)=>L.slice(i*n,i*n+n));
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\bst\b/g,'saint').replace(/\bste\b/g,'sainte').trim();
+async function geocode(q){const nom=q.replace(/\s*[,(].*$/,'').trim();
+ if(!/,/.test(q)||/france/i.test(q)){const c=(await get('https://geo.api.gouv.fr/communes?'+new URLSearchParams({nom,fields:'nom,mairie,centre,population',boost:'population',limit:5})).catch(()=>[])).find(x=>norm(x.nom)===norm(nom));
+  if(c){const p=(c.mairie||c.centre).coordinates;return{n:c.nom,lat:p[1],lon:p[0],k:'ville'}}}
+ const r=await wiki({generator:'search',gsrsearch:q,gsrlimit:6,prop:'coordinates'}),P=(r.query?.pages||[]).filter(p=>p.coordinates?.length).sort((a,b)=>a.index-b.index)[0];
+ if(!P)throw{code:'lieu'};const c=P.coordinates[0];return{n:P.title.replace(/ \(.*\)$/,''),lat:c.lat,lon:c.lon,k:kind(P.title)?.[0]||'ville'}}
+/* type d'illustration et poids, d'après le titre de l'article */
+const KIND=[[/^(canton|gare|arrondissement|communauté|métropole|cimetière|ligne|autoroute|tunnel|aéro|lycée|collège|stade|église|chapelle|temple protestant|diocèse|district|pays de|unité urbaine|bataille|accident|attentat|massacre|affaire|siège|tuerie|incendie)/i,0],
+[/^(château.fort|fort |citadelle|forteresse|remparts|tour |donjon|fortifications)/i,'fort',1],[/^(château|palais|manoir|domaine)/i,'chateau',1],[/^(cathédrale|basilique|collégiale)/i,'cathedrale',1.12],[/^(abbaye|prieuré|chartreuse|monastère|couvent|cloître)/i,'abbaye',1.08],
+[/pont-canal|^(pont|viaduc|aqueduc|passerelle|barrage|écluses?)\b/i,'pont',1],[/\bzoo|^zoo|parc animalier|parc zoologique|aquarium|réserve africaine/i,'zoo',1.1],[/^(forêt|arboretum|bois d)/i,'foret',1.05],[/^(jardin|parc)\b/i,'jardin',1],[/^(musée|maison|centre d|mémorial|théâtre|opéra)/i,'musee',.95],
+[/^(lac|étang|gorges|cascade|canal|marais)/i,'lac',1.05],[/^(phare|île|plage|pointe|cap|dune|port de|baie)/i,'mer',1.08],[/^(grotte|gouffre|aven|abri|carrière)/i,'grotte',1.02],[/^puy|volcan/i,'volcan',1.08],[/^(aiguille|dent|pic|mont blanc|glacier|grandes?)\b/i,'montagne',1.05],[/^(roches?|rocher|falaise|mont|butte|signal|colline|cirque|ballon|crêt|crêtes?)\b/i,'roche',1.05],
+[/^moulin/i,'moulin',1],[/^(vignoble|clos)|\(AOC\)/i,'vigne',1],[/^(arènes|oppidum|menhir|dolmen|alignements?|théâtre antique|site |ruines|cromlech|tumulus|villa gallo)/i,'ruines',1.03]];
+function kind(t,ty){for(const[r,k,w]of KIND)if(r.test(t)&&!(ty==='city'&&k))return k?[k,w]:null;return ty==='city'?['ville',.8]:null}
+async function findSites(a,b,D){const step=Math.max(13,D/28),m=Math.max(1,Math.round(D/step)),C=Array.from({length:m},(_,i)=>at(a,b,(i+.5)/m)),seen=new Map();let done=0;
+ const near=await pool(C,3,async c=>{const r=await wiki({list:'geosearch',gscoord:c.lat.toFixed(5)+'|'+c.lon.toFixed(5),gsradius:10000,gslimit:500,gsprop:'type'});say(`Survol des environs : ${Math.round(++done/m*100)} %`);return r.query?.geosearch||[]});
+ for(const g of near.flat()){const k=kind(g.title,g.type);if(!k||seen.has(g.title))continue;const p=track(a,b,g);if(p.km<D*.02||p.km>D*.98)continue;seen.set(g.title,{t:g.title,lat:g.lat,lon:g.lon,k:k[0],w:k[1],...p})}
+ let L=[...seen.values()];if(!L.length)throw{code:'vide'};
+ say(`${nf(L.length)} lieux trouvés, choix des plus remarquables…`);
+ await pool(batch(L.map(x=>x.t),50),3,async T=>{const r=await wiki({prop:'info',titles:T.join('|')});for(const p of r.query?.pages||[])if(seen.has(p.title))seen.get(p.title).len=p.length||0});
+ const n=Math.round(cl(D/9,8,18)),sc0=x=>Math.log(1+(x.len||0)/1500)*x.w-Math.abs(x.off)*.03;
+ const bins=Array.from({length:n},(_,i)=>L.filter(x=>Math.min(n-1,Math.floor(x.km/D*n))===i).sort((x,y)=>sc0(y)-sc0(x)).slice(0,6));
+ L=bins.flat();
+ await pool(batch(L.map(x=>x.t),5),3,async T=>{const r=await wiki({prop:'pageviews',pvipdays:14,titles:T.join('|')}).catch(()=>({}));for(const p of r.query?.pages||[])if(seen.has(p.title))seen.get(p.title).v=Object.values(p.pageviews||{}).reduce((s,x)=>s+(x||0),0)/14});
+ const used={},pick=[];for(const B of bins){const best=B.map(x=>[x,(Math.log(2+(x.v||0))+.5*sc0(x))*x.w*.82**(used[x.k]||0)]).sort((x,y)=>y[1]-x[1])[0]?.[0];if(best){used[best.k]=(used[best.k]||0)+1;pick.push(best)}}
+ say('Écriture du livre…');
+ const txt={};await pool(batch(pick.map(x=>x.t),20),1,async T=>{const r=await wiki({prop:'extracts',exintro:1,explaintext:1,exsentences:2,exlimit:20,titles:T.join('|')});for(const p of r.query?.pages||[])txt[p.title]=p.extract||''});
+ return pick.map(x=>({n:x.t.replace(/ \([^)]*\)$/,''),lat:x.lat,lon:x.lon,k:x.k,w:x.t,t:(txt[x.t]||'').replace(/\s*\([^()]*(\[|\/|prononc|écouter)[^()]*\)/gi,'').replace(/\s+/g,' ').trim()}))}
+/* ---------- position réelle ---------- */
+let here=null,lock=null;
+const where=()=>new Promise((ok,no)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>ok({lat:p.coords.latitude,lon:p.coords.longitude}),e=>no({code:e.code===1?'refus':'gps'}),{enableHighAccuracy:true,timeout:15000,maximumAge:20000}):no({code:'gps'}));
+const ERR={reseau:'Connexion trop faible. Réessayez dans un moment ; le dernier trajet est toujours lisible.',lieu:'Un des deux lieux est introuvable. Précisez la ville ou le pays.',court:'Ces deux lieux sont trop proches pour un vol.',vide:'Aucun site trouvé sur cette ligne. Essayez une autre destination.',refus:"Autorisez la localisation : Réglages, Confidentialité, Service de localisation, puis Safari ou l'appli.",gps:'Position introuvable pour le moment. Réessayez à découvert.'},fail=x=>say(ERR[x?.code]||'La recherche a échoué. Réessayez.');
+$('me').onclick=async()=>{say('Recherche de votre position…');try{const p=await where();let n='Ma position';try{const c=(await get(`https://geo.api.gouv.fr/communes?lat=${p.lat}&lon=${p.lon}&fields=nom&limit=1`))[0];if(c)n=c.nom}catch{}here={...p,n};$('from').value=n;say(`Départ : ${n}. Indiquez votre arrivée.`)}catch(x){fail(x)}};
+$('from').oninput=()=>here=null;
+const unfollow=()=>{if(!watch)return;navigator.geolocation.clearWatch(watch);watch=0;$('gps').textContent='Me suivre';$('gps').setAttribute('aria-pressed','false');lock?.release?.().catch(()=>{});lock=null;facts()};
+$('gps').onclick=()=>{if(watch)return unfollow();stop();if(!navigator.geolocation)return;$('gps').textContent='Arrêter';$('gps').setAttribute('aria-pressed','true');$('who').textContent='Recherche du GPS…';
+ navigator.wakeLock?.request('screen').then(l=>watch?lock=l:l.release()).catch(()=>{});
+ watch=navigator.geolocation.watchPosition(p=>{const g=track(T.from,T.to,{lat:p.coords.latitude,lon:p.coords.longitude}),o=nf(Math.abs(g.off));$('who').textContent=g.km<-1?'Vous êtes avant le départ':g.km>D+1?'Vous avez dépassé l’arrivée':Math.abs(g.off)<1?'Vous êtes sur la ligne':`Vous roulez à ${o} km de la ligne`;sc.scrollTop=uOf(cl(g.km,0,D))*unit},e=>{unfollow();$('who').textContent=e.code===1?'Localisation refusée':'GPS indisponible'},{enableHighAccuracy:true,maximumAge:5000,timeout:30000})};
+for(const e of['wheel','touchmove'])sc.addEventListener(e,unfollow,{passive:true});for(const b of['prev','next','auto','top'])$(b).addEventListener('click',unfollow);$('pos').addEventListener('pointerdown',unfollow);
+let busy=false;
+$('trip').onsubmit=async e=>{e.preventDefault();if(busy)return;const a=$('from').value.trim(),b=$('to').value.trim();if(!a||!b)return;document.activeElement?.blur();
+ if(!here&&a===T.from.n&&b===T.to.n)return goTo(1);
+ busy=true;$('gen').disabled=true;unfollow();say('Repérage du départ et de l’arrivée…');
+ try{const[f,t]=await Promise.all([here||geocode(a),geocode(b)]),km=hav(f,t)*ER;if(km<5)throw{code:'court'};
+  const sites=await findSites(f,t,km);load({from:f,to:t,sites});if(!N)throw{code:'vide'};save();here=null;$('from').value=T.from.n;$('to').value=T.to.n;
+  say(`${N} sites repérés sur ${nf(km)} km.`);if(sc.scrollTop<unit*.3)setTimeout(()=>goTo(1),1400)}
+ catch(x){fail(x)}busy=false;$('gen').disabled=false};
+/* ---------- démarrage ---------- */
+const old=t=>t?.to?.n==='Montreuil-sur-Ille';let st=null;try{st=JSON.parse(localStorage.vol||'null')}catch{}
+function start(h){let ok=0;if(old(st))st={sp:st.sp};if(old(h?.trip))h={sp:h.sp};setBird(h?.sp||st?.sp||'pigeon');for(const t of[h?.trip,st,DEMO])if(!ok)try{load({from:t.from,to:t.to,sites:t.sites});ok=D>0&&N>0}catch{}
+ $('from').value=h?.a??T.from.n;$('to').value=h?.b??T.to.n;say(HINT);if(h?.u)sc.scrollTop=h.u*unit;stars();requestAnimationFrame(loop)}
+const ro=new ResizeObserver(()=>{if(T&&sc.clientHeight!==vh||T){const u=vh?sc.scrollTop/unit:0;size();if(u<=N+1)sc.scrollTop=u*unit}});
+const mo=new MutationObserver(stars);
+start();ro.observe(sc);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',stars);
+}
+</script><script>if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script></body></html>
